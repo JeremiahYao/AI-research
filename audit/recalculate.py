@@ -94,13 +94,13 @@ def one_run(args):
 
 def compare(x, y):
     d = [a - b for a, b in zip(x, y)]; n = len(d); avg = mean(d); sd = math.sqrt(sum((v - avg) ** 2 for v in d) / (n - 1)); half = 2.2621571628 * sd / math.sqrt(n)
-    far = sum(1 for s in itertools.product((1, -1), repeat=n) if abs(sum(a * b for a, b in zip(s, d))) >= abs(sum(d)) - 1e-9)
-    return {'average': avg, 'sd': sd, 'low': avg - half, 'high': avg + half, 'min': min(d), 'max': max(d), 'higher': sum(v > 1e-9 for v in d), 'lower': sum(v < -1e-9 for v in d), 'p': far / 2 ** n, 'each': d}
+    far = sum(1 for s in itertools.product((1, -1), repeat=n) if abs(sum(a * b for a, b in zip(s, d))) >= abs(sum(d)) - 1e-6)
+    return {'average': avg, 'sd': sd, 'low': avg - half, 'high': avg + half, 'min': min(d), 'max': max(d), 'higher': sum(v > 1e-6 for v in d), 'lower': sum(v < -1e-6 for v in d), 'p': far / 2 ** n, 'each': d}
 def maps_differ(rows):
     """Exact test for three maps: tries every order of the three values within each seed. The first seed is held still, because only relative order matters."""
     first, rest = rows[0], [list(itertools.permutations(r)) for r in rows[1:]]
     add = lambda group: [tuple(map(sum, zip(*pick))) for pick in itertools.product(*group)]
-    left = [tuple(a + b for a, b in zip(first, s)) for s in add(rest[:4])]; right = add(rest[4:]); real = sum(sum(c) ** 2 for c in zip(*rows)) - 1e-6
+    left = [tuple(a + b for a, b in zip(first, s)) for s in add(rest[:4])]; right = add(rest[4:]); real = sum(sum(c) ** 2 for c in zip(*rows)) - 1e-3
     far = sum(1 for a, b, c in left for x, y, z in right if (a + x) ** 2 + (b + y) ** 2 + (c + z) ** 2 >= real); return {'as_extreme': far, 'orders': len(left) * len(right), 'p': far / (len(left) * len(right))}
 def together(x, y):
     mx, my = mean(x), mean(y); sx, sy = (math.sqrt(sum((v - m) ** 2 for v in l)) for l, m in ((x, mx), (y, my)))

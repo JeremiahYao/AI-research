@@ -421,3 +421,44 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 **Tests**: 24 passed, 0 failed (`build`, `battles`, `beside`, `limit` and `fairness`). The 7 in `training.test.js` and `experiment.test.js` were not run, because those files train small networks and no training was allowed. No code they test was changed.
 
 **Errors**: none.
+
+## 2026-12-27 22:06 (Singapore): E0, audit of the original 60 runs
+
+**Commit**: `afe9ebc`, branch `claude/e0-audit`, made from `main` (`7a62de4`). Not merged. The recalculated numbers were committed first (`dfa899c`), before any comparison. Pull request 9 was still open.
+
+**What changed**
+- Added `AUDIT.md` and `audit/`: `manifest.csv` (168 files), `claims.csv` (602 claims), `TRACE.md`, the audit's code and its saved numbers.
+- `AI_USE.md` was deleted from `main` on 2026-12-26 at 15:14 (`7a62de4`). It is restored from `9ee5ec5`, with sections added for the Step 6 review checks, the new plan and this audit.
+- The game, the training code, `PLAN.md`, `results/`, `RESULTS.md`, `README.md`, `LOGBOOK.md` and `CLAUDE.md` were not changed.
+
+**Not received**: the new research plan. It was not in the message, the repository or the student's Google Drive, so it was not saved or checked. The report was also not received. The newest copy in the student's Google Drive was used (edited 2026-12-26 17:03). It is not in the repository.
+
+**The 60 runs**
+- 60 of 60 finished, with 150 rounds, commit `53c3973`, Node v22.24.0 and the right settings.
+- 60 of 60 fingerprints match this log and `results.csv`. Every value in `results.csv` agrees.
+- `PLAN.md` was merged at 22:13:30 and the runs started at 22:40:37 on 2026-12-24.
+- Hiding at round 150, with new code: the same as the saved value in 60 of 60 runs for both AIs. Chance with 1,000 new shuffles: 0.28 points higher on average for AI 1 (largest difference 1.03) and 0.20 for AI 2 (0.79). With shuffle seeds 1 to 200: the same in 60 of 60 for both.
+
+**Main measure, worked out again**: A minus E 65.8 (standard deviation 6.7), D minus B -41.1 (13.4), A minus F 72.9 (5.8), D minus E 5.1 (9.2).
+
+**Claims**: 529 match, 26 close, 22 don't match, 13 not recalculated, 12 outside facts. The 22 are 18 in `RESULTS.md` (14 about the command post, 4 about shuffled bases) and 4 in the report.
+
+**Harm in battles at AI 1's bases** (exploratory, people a battle, rounds 130 to 150, average of seeds 1 to 10)
+
+| | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| By AI 2's attacks | 0.0 | 1.6 | 8.2 | 13.6 | 16.2 | 0.0 |
+| By AI 1's own defences | 16.9 | 27.5 | 21.0 | 13.9 | 16.8 | 14.8 |
+| Total | 16.9 | 29.1 | 29.2 | 27.5 | 33.0 | 14.8 |
+
+**TEST run, not part of the experiment**: fresh copy of `53c3973`, seed 999, limit 0, ban 0, 5 rounds, Node v22.24.0, 4 cores. Finished in 1.2 minutes, fingerprint `da4ef08e885307a2`, the same as before. Nothing else was trained, apart from the small runs inside the software tests.
+
+**Software tests**: 31 in total, 31 passed on `main` (`7a62de4`).
+
+**Corrections to earlier entries**
+- The command post numbers of 2026-12-25 used 40 shuffles for chance, not the 200 in `PLAN.md`. With 200, F minus E is 18.7 (-3.2 to 40.6), and F is higher in 7 of 10 seeds, not 6.
+- The shuffled-base stars of 2026-12-25 used the same 3 shuffles for every base. With a new shuffle for each battle, C with the limit on is 1.69, D is 1.70 on and 1.74 off, and off is higher in D in 10 of 10 seeds, not 5.
+
+**Errors**
+- The first try at the software tests failed because the command was written wrongly. No test had run.
+- The audit's first code counted a rounding difference of 0.000000001 as a real one. This was fixed, and no saved number changed.

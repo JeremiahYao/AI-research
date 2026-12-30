@@ -549,3 +549,51 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 - `AUDIT.md`: the student says they have accepted the corrections to their current report, including the harm from AI 1's own defences. Claude has not seen that version.
 
 **Runs and tests**: none. Only documents changed.
+
+## 2026-12-30 14:55 (Singapore): Week 2, protocol for the new runs
+
+**Commit**: `1450205`, branch `claude/week2-protocol`, made from `main` (`b34bafc`). Not merged.
+
+**What changed**
+- Added `PROTOCOL.md`: 7 groups (A to F and G), seeds 11 to 40, 210 runs of 300 rounds.
+- `run.js`: new option `--extra`, which saves both AIs' 4 best bases and 6 best plans on each map, and their networks, in a separate file.
+- Added `new-runs.js`, `analyse.js`, `checks/power.js`, `.github/workflows/new-runs.yml`, two test files, and the output of the analysis on the original runs and of the power analysis.
+- `AI_USE.md`: a section for Week 2.
+- `PLAN.md`, `results/`, `src/`, `engine.js`, `experiment.js` and `LOGBOOK.md` were not changed.
+
+**TEST runs, not part of the experiment**: seed 999, limit 0, ban 0, 5 rounds, Node v22.24.0, 4 cores. Once with `--extra 5` and once without, from a fresh copy. Both fingerprints: `da4ef08e885307a2`, the same as before. The tests also trained runs of 2 and 3 rounds. No real run was started, and the new workflow has never run on GitHub.
+
+**Results**
+- Analysis of the original 60 runs with `analyse.js`: all 57 numbers compared with `RESULTS.md` and `AUDIT.md` are the same.
+- A match fought again from the extra file gave the saved result exactly, at both rounds tested.
+- Expected 95% intervals with 30 seeds: F minus G plus or minus 2.3 (3.3 in the careful version), A minus B 4.4, B minus C 3.8, C minus D 3.6, harm in B minus E 3.8. AI 2's bases in F stood in for G.
+- Time, from the round-by-round logs of the original 60 jobs: a 300-round run should take 71 minutes on average and 105 at most. The limit is 315 minutes. All 210 runs, 20 at a time, should take about 13.5 hours.
+- Seeds 13 or 26 apart share random numbers in the networks' training: 21 pairs in seeds 11 to 40, none in seeds 1 to 10. Not fixed.
+
+**Software tests**: 40 in total, 40 passed. 32 are older tests and 8 are new. The workflow's steps were also run on this machine with made-up files, and behaved as intended.
+
+**Errors**: none in the runs or tests.
+
+## 2026-12-30 20:18 (Singapore): Week 2, new seeds and a changed prediction
+
+**Commit**: `3dd0e26`, branch `claude/week2-protocol` (pull request 12, not merged).
+
+**What changed**
+- Seeds: 1,100,000 to 4,000,000 in steps of 100,000, shown as 11 to 40 in tables. Before, the real seeds were 11 to 40. The results file has both numbers.
+- Prediction 1: now "F minus G will stay above 6, whether it shrinks or not. 50% sure. Wrong if the average is 6 or less." Before: "smaller than last time's 14 points but still above 6. 80% sure. Wrong if the average is 6 or less, or 14 or more." No real run had started, but the student had seen the power analysis.
+- `analyse.js`: the new rule for prediction 1. The check for seeds 13 apart was taken out, because no seeds share those numbers now.
+- `PROTOCOL.md` and `AI_USE.md` now say that the predictions and percentages are the student's, and that Claude worded them from the student's answers in a separate chat. Before, both called them the student's own words.
+- `run.js`, `src/`, `engine.js`, `experiment.js`, `PLAN.md`, `results/` and `LOGBOOK.md` were not changed.
+
+**Results**
+- Over 300 rounds, no two of the new seeds, the original seeds and the test seed share random changes in the networks' training. The same test finds sharing in seeds 11 to 40.
+- Chance that prediction 1 is right, going only by the original runs, with AI 2's bases in F standing in for G: over 99%. Before the change it was 44%.
+- The analysis of the original 60 runs gives the same output as before.
+
+**Correction to the entry before this one**: seeds 13 or 26 apart sharing random numbers was "not fixed". It is now, by the new seeds.
+
+**Runs**: no real run was started. Only the small runs inside the software tests were trained.
+
+**Software tests**: 41 in total, 41 passed. The workflow's steps were run again on this machine with made-up files, and behaved as intended.
+
+**Errors**: one new test failed at first, because its made-up data used the real seeds instead of the numbers shown. The test was fixed.

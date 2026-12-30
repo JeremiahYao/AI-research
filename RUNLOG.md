@@ -542,7 +542,7 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 
 ## 2026-12-30 13:15 (Singapore): E0, two small corrections
 
-**Commit**: `e0678aa`, branch `claude/e0-audit` (pull request 10, not merged).
+**Commit**: `e0678aa`, branch `claude/e0-audit`. Pull request 10 was merged at 13:15:02, just before this was pushed, so these corrections are not in it.
 
 **What changed**
 - `AI_USE.md`: Claude, in a separate chat, found the "7 of 10" problem and suggested the three choices for Week 2. The student approved the choices for now. Before, the file credited the student with both.

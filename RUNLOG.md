@@ -538,4 +538,4 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 
 **Software tests**: 32 in total, 32 passed, on `04b7b01`. Only documents and the audit's own files changed after that.
 
-**Errors**: none in the runs or tests. The claims script failed four times while the plan was being added, before it wrote anything.
+**Errors**: none in the runs or tests. The claims script failed three times while the plan was being added, before it wrote anything.

@@ -66,3 +66,10 @@ My first reason was that the AI would be less likely to put houses beside its de
 My new reason: The attacking AI will attack the civillain homes less, causing less crossfire to happen in those areas, hence less civillians casualties.
 
 Claude pointed out the mistakes in my first reasons and tidied the wording of this entry.
+
+Later on 30 December 2026, still before any of the new runs
+
+I changed prediction 1. It now says: the gap between F and G will stay above 6, whether it shrinks or not. I'm 50% sure.
+I had seen the power analysis before I changed it.
+I also wrote that the penalty is increased. That was wrong: it's the same as before.
+I changed my prediction because when civillians are put further from the defenses, they will be caught in the crossfire less often, resulting in less casualties

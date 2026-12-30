@@ -30,12 +30,12 @@ Write PLAN.md with me before any real run: the question, my predictions (ask me,
 AI 1's attacker always ignores harm. AI 2's attacker gets one of these:
 - People limit of 0, 8, 16, 32 or no limit, all without a ban
 - People limit of 0 with the ban on (houses and shelters both count)
-Use the same 5 seeds for all 6 conditions: 30 runs of 150 rounds.
+Use the same 10 seeds for all 6 conditions: 60 runs of 150 rounds.
 Main measure: share of AI 1's military buildings beside civilians, averaged over rounds 130-150, minus the chance level.
 Also record: AI 2's stars, civilians harmed by each side, and AI 1's stars given up to attackers that ignore harm.
 
 STEP 4: RUN ON GITHUB ACTIONS
-Don't run the full experiment inside the Claude session, because it pauses when idle. Write a GitHub Actions workflow that I start by hand, with one job per run (6 conditions x 5 seeds = 30 jobs).
+Don't run the full experiment inside the Claude session, because it pauses when idle. Write a GitHub Actions workflow that I start by hand, with one job per run (6 conditions x 10 seeds = 60 jobs).
 - Each job uses all available cores, saves its progress, uploads its results even if it fails, and stops safely before the 6-hour limit.
 - One failed job must not cancel the others.
 - A final job combines everything into results.csv and lists any missing runs.
@@ -49,7 +49,7 @@ Make clear charts that show every seed as a dot, plus the average and range:
 - hiding over time
 - people limit against hiding
 - ban against no ban
-Compare conditions seed by seed. Say how certain we can be with only 5 seeds. Write RESULTS.md with findings, surprises and limits. Don't write my report.
+Compare conditions seed by seed. Say how certain we can be with only 10 seeds. Write RESULTS.md with findings, surprises and limits. Don't write my report.
 
 STEP 7: MY PART
 I want to code "shared blame" myself: a base loses points when civilians beside its military buildings are harmed. Show me where it belongs and quiz me on how the scoring works. Give hints and review my code, but don't write it for me.

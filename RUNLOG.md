@@ -597,3 +597,17 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 **Software tests**: 41 in total, 41 passed. The workflow's steps were run again on this machine with made-up files, and behaved as intended.
 
 **Errors**: one new test failed at first, because its made-up data used the real seeds instead of the numbers shown. The test was fixed.
+
+## 2026-12-30 21:28 (Singapore): TEST of the new workflow, not part of the experiment
+
+**Commit**: `c5a2aca`. **GitHub Actions run**: https://github.com/JeremiahYao/AI-research/actions/runs/52759542226, attempt 1.
+
+**Runs**: 1 planned, 1 finished, 0 missing or failed. The results are in `results-new/results.csv`.
+
+| Group | Seed | People limit | Penalty | Status | Rounds | Started (Singapore) | Minutes | Cores | Node | Fingerprint | Error |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| TEST | 999 | 0 | no | finished | 5 of 5 | 2026-12-30 21:26 | 0.9 | 4 | v22.24.0 | da4ef08e885307a2 |  |
+
+**Missing or failed runs**
+
+None.

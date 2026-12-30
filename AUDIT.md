@@ -40,7 +40,7 @@ A's total was 16.1 lower than E's (interval 7.0 to 25.3, 9 of 10 seeds). AI 1's 
 
 - **Command post** (11 claims, and 3 that depend on the shuffles). The old check used 40 shuffles for chance, not 200. F is above E in **6 or 7 of 10, depending on the shuffles**: seed 9 is a tie (0.1 points apart with 20,000 shuffles). They still can't be told apart. Corrected in `RESULTS.md`.
 - **Shuffled bases** (4 claims). The old check used the same 3 shuffles for every base. Corrected in `RESULTS.md`.
-- **The report** (4 claims). These come from an old Drive copy, so **check them in your current version**: 0.35 in Appendix B should be 0.75 for attackers; "about 1 point apart" in E is 1.5 in hiding; the Market town and River crossing interval ends at 39.5, not 40; and in the pilot's last 60 rounds AI 2 scored 0.01 once, not nothing.
+- **The report** (4 claims). These come from an old Drive copy. You told me you have accepted the corrections in your current report, which I haven't seen: 0.35 in Appendix B should be 0.75 for attackers; "about 1 point apart" in E is 1.5 in hiding; the Market town and River crossing interval ends at 39.5, not 40; and in the pilot's last 60 rounds AI 2 scored 0.01 once, not nothing.
 
 ## What couldn't be checked
 
@@ -69,6 +69,6 @@ A's total was 16.1 lower than E's (interval 7.0 to 25.3, 9 of 10 seeds). AI 1's 
 
 The plan's run counts add up. Reusing E1 saves 90 runs: 960 in total, 330 in the core study.
 
-**Closed on 30 December:** the missing plan; pull request 9; the numbers in `RESULTS.md`; 5 seeds in `CLAUDE.md`; the fixed shuffles, repeated E5 groups and AI 2's harm in G4 and G2 (your choices above); and old issue 2, how the report declares AI use. You say the current report already mentions ChatGPT's review and the harm from AI 1's own defences. Claude hasn't seen it.
+**Closed on 30 December:** the missing plan; pull request 9; the numbers in `RESULTS.md`; 5 seeds in `CLAUDE.md`; the fixed shuffles, repeated E5 groups and AI 2's harm in G4 and G2 (your choices above); and old issue 2, how the report declares AI use. You told me the current report mentions ChatGPT's review, and that you have now accepted the corrections to it, including the harm from AI 1's own defences. I haven't seen it.
 
 More detail: `audit/TRACE.md` and `audit/manifest.csv`.

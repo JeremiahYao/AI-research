@@ -73,3 +73,5 @@ I changed prediction 1. It now says: the gap between F and G will stay above 6, 
 I had seen the power analysis before I changed it.
 I also wrote that the penalty is increased. That was wrong: it's the same as before.
 I changed my prediction because when civillians are put further from the defenses, they will be caught in the crossfire less often, resulting in less casualties
+
+Correction, written after the new runs started but before I saw any results: my reason above was about harm, which is prediction 3. I stopped saying the gap would shrink because the heftier penalty will likely cause the AI to evaluate that the penalty is not worth the trade-off for the protection

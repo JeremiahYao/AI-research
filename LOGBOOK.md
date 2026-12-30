@@ -49,3 +49,20 @@ Prediction 1: I'm 60% sure, because my reasoning was in A, AI 2 can't shoot near
 Prediction 2: I'm 50% sure, because my reasoning is that when a building needs more people beside it, AI 1 packs its base tightly around a few crowded spots, so nearly everything ends up beside people. B is lower because having 2 homes beside a building often happens by luck.
 Prediction 3: I'm 40% sure, because i am not sre what the AI will think, if the lost points are worth it and even if there is a loophole it can exploit
 The one I'm least sure of is 3
+
+30 December 2026, before any of the new runs
+
+Smallest gap that matters: 6 points. One building beside civilians could easily be chance, but two or more is less likely.
+
+Prediction 1: The gap between F and G will shrink from last time's 14 points but stay above 6, so the rule will still matter. I'm 80% sure.
+My first reason was that the rule punishes the AI's behaviour. That was mixed up: the penalty punishes hiding, and both groups get it.
+My new reason: AI 1 will still hide because the benefits of protection of defense may be judged to be superior to the cost of the penalty.
+I think the gap will shrink because the penalty is increased, causing the AI to be less likely to judge the protection to be superior to the cost of the penalty
+
+Prediction 2: Hiding will fall in the same order: A, B, C, D. I'm 60% sure, because it might fall more steeply or more gradually and I have no way of telling.
+
+Prediction 3: Total harm will be lower with limit 8 than with no limit, because the rule will protect more people. I'm 90% sure.
+My first reason was that the AI would be less likely to put houses beside its defences. That was wrong: houses don't move, and the limit made AI 1 hide more.
+My new reason: The attacking AI will attack the civillain homes less, causing less crossfire to happen in those areas, hence less civillians casualties.
+
+Claude pointed out the mistakes in my first reasons and tidied the wording of this entry.

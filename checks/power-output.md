@@ -25,8 +25,8 @@ For each true gap, the share of 20,000 made-up experiments with 30 seeds that en
 | 8 | 40% / 22% | under 1% / under 1% | 60% / 78% | 96% / 89% |
 | 9 | 72% / 44% | 0% / under 1% | 28% / 56% | over 99% / 97% |
 | 10 | 92% / 67% | 0% / 0% | 8% / 33% | over 99% / 99% |
-| 12 | over 99% / 95% | 0% / 0% | under 1% / 5% | 96% / 89% |
-| 14.3 | 100% / over 99% | 0% / 0% | 0% / under 1% | 39% / 42% |
+| 12 | over 99% / 95% | 0% / 0% | under 1% / 5% | 100% / over 99% |
+| 14.3 | 100% / over 99% | 0% / 0% | 0% / under 1% | 100% / 100% |
 
 ## How likely each prediction is, going only by the original runs
 
@@ -34,7 +34,7 @@ Each made-up experiment picks 30 seeds from the original 10, with repeats. "Allo
 
 | Prediction | If the original runs are typical | Allowing for doubt | The interval makes it clear (either way, allowing for doubt) | You said |
 |---|---|---|---|---|
-| 1. F minus G between 6 and 14 (G stood in for by AI 2) | 38% | 44% | 36% | 80% |
+| 1. F minus G above 6 (G stood in for by AI 2) | 100% | 100% | over 99% | 50% |
 | 2. The order is A, B, C, D | 100% | over 99% | 99% | 60% |
 | 3. Total harm lower in B than in E | 99% | 87% | 57% | 90% |
 
@@ -42,6 +42,6 @@ Each made-up experiment picks 30 seeds from the original 10, with repeats. "Allo
 
 - **G has never been run.** AI 2's bases in F stood in for it, because they had the same penalty and faced an attacker with no limit. They belong to the other AI, and came from the same runs as F, so the real G could be higher or lower and could vary more. The careful version covers more variation, but not a different average.
 - The new seeds vary about as much as the original 10 did.
-- Seeds are independent. Seeds 13 apart share random numbers in the networks' training (see `PROTOCOL.md`), so this may not be quite true.
+- Seeds are independent. The new seeds are 1,100,000 to 4,000,000 in steps of 100,000, so no two share the random changes used to train the networks. A test checks this.
 - The first two tables use bell-shaped differences. The last table uses the original differences themselves.
 

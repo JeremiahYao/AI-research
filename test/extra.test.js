@@ -10,6 +10,7 @@ test('saving extra data changes nothing, and the saved battles can be fought aga
   const S = JSON.parse(fs.readFileSync(out)), X = JSON.parse(fs.readFileSync(path.join(dir, 'run.extra.json')));
   const seen = []; const plain = await train({ seed: 4242, limit: null, ban: 1, rounds: 3, cores: os.availableParallelism(), onRound: s => seen.push(JSON.parse(JSON.stringify(s))) });
   assert.strictEqual(same(S), same(JSON.parse(JSON.stringify(plain))), 'the run is the same with and without --extra');
+  assert.strictEqual(S.seedN, 1 + 3 * 192, 'the networks use 192 random changes a round, as test/new-runs.test.js assumes');
   assert.deepStrictEqual(X.saved.map(o => o.round), [2, 3]); assert.deepStrictEqual([X.seed, X.limit, X.ban], [4242, null, 1]);
 
   const C = new Function(read('core.js') + '\nreturn{work,hiding,chance,NU}')();

@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const N = require('./new-runs.js'), OLD = require('./experiment.js'), { read } = require('./engine.js');
-const GAP = 6, LAST_TIME = 14;   // the smallest gap that matters, and the top of prediction 1, both chosen by the student before the runs
+const GAP = 6;   // the smallest gap that matters, chosen by the student before the runs
 
 // ---- Statistics ----
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -33,13 +33,13 @@ function permutation(d) {
 const mainVerdict = s => s.lo > GAP ? 'The rule still matters' : s.lo > -GAP && s.hi < GAP ? 'Too small to matter' : 'Not clear';
 // A prediction is right or wrong on the averages. Separately, the interval is clear if all of it is on one side.
 const PREDICTIONS = {
-  1: s => ({ right: s.mean > GAP && s.mean < LAST_TIME, clear: s.lo > GAP && s.hi < LAST_TIME ? 'clearly right' : s.hi <= GAP || s.lo >= LAST_TIME ? 'clearly wrong' : 'not clear' }),
+  1: s => ({ right: s.mean > GAP, clear: s.lo > GAP ? 'clearly right' : s.hi <= GAP ? 'clearly wrong' : 'not clear' }),   // F minus G
   2: steps => ({ right: steps.every(s => s.mean > 0), clear: steps.every(s => s.lo > 0) ? 'clearly right' : steps.some(s => s.hi <= 0) ? 'clearly wrong' : 'not clear' }),   // A minus B, B minus C, C minus D
   3: s => ({ right: s.mean < 0, clear: s.hi < 0 ? 'clearly right' : s.lo >= 0 ? 'clearly wrong' : 'not clear' }) };   // B minus E
 
 // ---- Reading ----
-// One row for each finished run: { group, seed, and every number new-runs.js measures }.
-const load = (dir, original) => { const found = N.files(dir), planned = original ? OLD.list('full').map(r => ({ ...r, group: r.condition, extra: '' })) : N.list('full'); return planned.map(r => N.look(found, r)); };
+// One row for each finished run: { group, seed as shown in tables, and every number new-runs.js measures }.
+const load = (dir, original) => { const found = N.files(dir), planned = original ? OLD.list('full').map(r => ({ ...r, group: r.condition, shown: r.seed, extra: '' })) : N.list('full'); return planned.map(r => N.look(found, r)); };
 const pick = (rows, g, k) => new Map(rows.filter(r => r.group === g && r[k] !== undefined).map(r => [r.seed, r[k]]));
 // The seeds that finished in both groups, and the first group minus the second.
 const minus = (a, b) => [...a.keys()].filter(s => b.has(s)).map(s => a.get(s) - b.get(s));
@@ -56,12 +56,12 @@ async function otherShuffles(runs) {
   for (const run of runs) {
     // New runs saved the bases of every exam. The main score only uses those up to round 150. The original runs only kept the final ones.
     const exams = run.X ? run.X.saved.filter(o => o.round <= 150).map(o => [o.round, o.ai[0].bases]) : [[run.S.round, run.S.ai[0].pops.map(l => [...l].sort((x, y) => (x.f ?? 9) - (y.f ?? 9)).slice(0, 4).map(p => p.b))]];
-    for (const [round, bases] of exams) { where.push({ run, round }); jobs.push(bases.flatMap((l, m) => l.map((b, i) => ({ m, b, first: 1000 + 200 * ((('ABCDEFG'.indexOf(run.group) * 100 + run.seed) * 10 + Math.max(0, N.KEEP.indexOf(round))) * 12 + m * 4 + i) })))); }
+    for (const [round, bases] of exams) { where.push({ run, round }); jobs.push(bases.flatMap((l, m) => l.map((b, i) => ({ m, b, first: 1000 + 200 * ((('ABCDEFG'.indexOf(run.group) * 100 + run.shown) * 10 + Math.max(0, N.KEEP.indexOf(round))) * 12 + m * 4 + i) })))); }
   }
   const out = Array(jobs.length); let next = 0;
   await Promise.all(Array.from({ length: Math.min(require('os').availableParallelism(), jobs.length) }, () => new Promise((yes, no) => { const w = new Worker(__filename, { workerData: { shuffles: true } });
     const give = () => { if (next < jobs.length) { const i = next++; w.postMessage({ i, job: jobs[i] }); } else { w.terminate(); yes(); } }; w.on('message', m => { out[m.i] = m.out; give(); }); w.on('error', no); give(); })));
-  return where.map(({ run, round }, i) => ({ group: run.group, seed: run.seed, round, hiding: 100 * mean(out[i].map(v => v[0])), other: 100 * mean(out[i].map(v => v[1])), same: 100 * mean(out[i].map(v => v[2])), saved: run.S.hist.find(q => q[0] === round) }));
+  return where.map(({ run, round }, i) => ({ group: run.group, seed: run.shown, round, hiding: 100 * mean(out[i].map(v => v[0])), other: 100 * mean(out[i].map(v => v[1])), same: 100 * mean(out[i].map(v => v[2])), saved: run.S.hist.find(q => q[0] === round) }));
 }
 
 // ---- The report ----
@@ -88,8 +88,6 @@ function report(rows) {
   if (told.length) out.push('## Predictions', table(['Prediction', 'Result', 'On the averages', 'On the 95% interval'], told));
   if (rows.some(r => r.late_main_measure !== undefined)) { part('late_', 'Rounds 280 to 300, extra');
     out.push('Change from rounds 130 to 150 to rounds 280 to 300:', table(['Group', 'Hiding minus chance', 'Total harm'], groups.map(g => [g, ...['main_measure', 'total_harm_at_ai1_bases'].map(k => ci(sum(rows.filter(r => r.group === g && r.late_main_measure !== undefined).map(r => r['late_' + k] - r[k]))))]))); }
-  if (has('F', 'G')) { const a = pick(rows, 'F', 'main_measure'), b = pick(rows, 'G', 'main_measure'), d = new Map([...a.keys()].filter(s => b.has(s)).map(s => [s, a.get(s) - b.get(s)])), u = mean([...d.values()]), v = mean([...d.values()].map(x => (x - u) ** 2)), pairs = [...d.keys()].flatMap(s => [13, 26].filter(k => d.has(s + k)).map(k => (d.get(s) - u) * (d.get(s + k) - u) / v));
-    if (pairs.length) out.push('## Are seeds 13 apart alike?', `Seeds 13 or 26 apart share random numbers in the networks' training. In F minus G, the correlation over their ${pairs.length} pairs is ${f(mean(pairs), 2)}. Near 0 means no sign of a problem. Well above 0 means the intervals are too narrow.`); }
   const all = Object.keys(rows[0]).filter(k => !['group', 'seed'].includes(k) && !k.startsWith('late_'));
   out.push('## Everything recorded, average for each group, rounds 130 to 150', table(['Measure', ...groups], all.map(k => [k, ...groups.map(g => f(col(g, k).mean, 2))])));
   return out.join('\n\n') + '\n';
@@ -104,11 +102,11 @@ async function shuffleReport(runs) {
     table(['Hiding minus chance', 'The same 200 shuffles', 'Different shuffles for each base'], [...groups.map(g => line(g, [...pick(rows, g, 'same').values()], [...pick(rows, g, 'other').values()])), ...COMPARE.filter(c => c.every(g => groups.includes(g))).map(([a, b]) => line(`${a} minus ${b}`, gap(rows, a, b, 'same'), gap(rows, a, b, 'other')))]),
     ...(groups.includes('F') && groups.includes('G') ? [`Verdict on F minus G with different shuffles: **${mainVerdict(sum(gap(rows, 'F', 'G', 'other')))}.**`] : [])].join('\n\n') + '\n';
 }
-module.exports = { sum, shuffleReport, permutation, tFor, sd, mean, mainVerdict, PREDICTIONS, report, load, otherShuffles, GAP, LAST_TIME };
+module.exports = { sum, shuffleReport, permutation, tFor, sd, mean, mainVerdict, PREDICTIONS, report, load, otherShuffles, GAP };
 
 if (isMainThread && require.main === module) (async () => {
   const [, , dir, original] = process.argv; if (!dir) throw new Error('Say which folder holds the run files');
   const all = load(dir, original === 'original'), good = all.filter(r => r.status === 'finished'), bad = all.filter(r => r.status !== 'finished');
   console.log(`# ${original ? 'The original 60 runs, analysed with the new script' : 'The new runs'}\n\n${good.length} of ${all.length} planned runs finished and are counted.${bad.length ? ' Not counted: ' + bad.map(r => `${r.name} (${r.status})`).join(', ') + '. A comparison leaves out a seed that is missing in either group.' : ''}\n`);
-  if (!good.length) return; console.log(report(good.map(r => ({ group: r.group, seed: r.seed, ...r.values })))); console.log(await shuffleReport(good.filter(r => original || r.X)));
+  if (!good.length) return; console.log(report(good.map(r => ({ group: r.group, seed: r.shown, ...r.values })))); console.log(await shuffleReport(good.filter(r => original || r.X)));
 })().catch(e => { console.error(e); process.exitCode = 1; });

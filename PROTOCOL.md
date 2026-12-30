@@ -20,7 +20,7 @@ AI 1's attacker never has a limit. Only AI 2's people limit and the penalty for 
 | F | 0 | Yes |
 | G | No limit | Yes |
 
-- **Seeds:** 11 to 40 in every group, so 210 runs. The original seeds 1 to 10 stay separate and are never added in.
+- **Seeds:** 1,100,000 to 4,000,000 in steps of 100,000, the same 30 in every group, so 210 runs. Tables show them as 11 to 40. They are spaced out because seeds closer together can share the random changes used to train the attack networks. The original seeds 1 to 10 stay separate and are never added in.
 - **Code:** all groups use the training code of the original runs (rules version 6), including random numbers shared by the two contests.
 - **Length:** 300 rounds in one go. The first 150 rounds are the same as in a 150-round run.
 
@@ -43,19 +43,19 @@ This is worked out seed by seed, with a 95% confidence interval. The smallest ga
 
 ## Predictions
 
-These are the student's own, word for word. The reasons are in `LOGBOOK.md`.
+The predictions and percentages are the student's. Claude worded them from the student's answers in a separate chat. The reasons are in `LOGBOOK.md`.
 
-1. F minus G will be smaller than last time's 14 points but still above 6. 80% sure. Wrong if the average is 6 or less, or 14 or more.
+1. F minus G will stay above 6, whether it shrinks or not. 50% sure. Wrong if the average is 6 or less.
 2. Average hiding minus chance will fall in the order A, B, C, D. 60% sure. Wrong if any two swap.
 3. Total harm will be lower in B than in E. 90% sure. Wrong if B's average isn't lower.
 
-"Last time's 14" compared AI 1's bases with AI 2's bases in F, because G had never been run.
+**Prediction 1 was changed on 30 December 2026.** The first version said: "F minus G will be smaller than last time's 14 points but still above 6. 80% sure. Wrong if the average is 6 or less, or 14 or more." No real run had started, but the student had seen the power analysis below. "Last time's 14" compared AI 1's bases with AI 2's in F, because G had never been run.
 
 Each prediction is right or wrong on the averages, before rounding. The report also says whether the 95% interval makes it clear:
 
 | Prediction | Clearly right | Clearly wrong |
 |---|---|---|
-| 1 | The whole interval is between 6 and 14 | It is all at 6 or below, or all at 14 or above |
+| 1 | The whole interval is above 6, the same as "the rule still matters" | It is all at 6 or below |
 | 2 | A minus B, B minus C and C minus D are each wholly above 0 | Any of the three is wholly at 0 or below |
 | 3 | B minus E is wholly below 0 | It is wholly at 0 or above |
 
@@ -73,13 +73,13 @@ Estimated from the original 60 runs (`checks/power-output.md`).
 
 | Comparison | Original average | Expected 95% interval | Chance the prediction is right, going only by the original runs |
 |---|---|---|---|
-| 1. F minus G | 14.3 | plus or minus 2.3 (3.3 if G varies more) | 44% |
+| 1. F minus G | 14.3 | plus or minus 2.3 (3.3 if G varies more) | Over 99%, if G is like its stand-in |
 | 2. A minus B | 19.6 | plus or minus 4.4 | Over 99% for the whole order |
 | 2. B minus C | 27.4 | plus or minus 3.8 | |
 | 2. C minus D | 13.7 | plus or minus 3.6 | |
 | 3. Harm, B minus E | -3.9 | plus or minus 3.8 | 87% |
 
-- **G is an assumption.** AI 2's bases in F stood in for it: same penalty, and an attacker with no limit. But they belong to the other AI and came from the same runs as F, so the real G could differ.
+- **G is an assumption.** AI 2's bases in F stood in for it: same penalty, and an attacker with no limit. But they belong to the other AI and came from the same runs as F, so the real G could differ. The 99% for prediction 1 depends on this.
 - **Main comparison:** if the true gap is 10, "the rule still matters" comes out about 92% of the time (67% if G varies more). If it is 8, only about 40% (22%).
 - **Prediction 3:** the interval will probably be about as wide as the difference, so it may be right without being clear.
 
@@ -89,6 +89,5 @@ At rounds 130, 135, 140, 145, 150, 280, 285, 290, 295 and 300, each run also sav
 
 ## Known limits
 
-- **Seeds 13 or 26 apart are not fully independent.** They share almost all the random changes used to train the attack networks, because of how the code numbers them. Starting points, bases, plans and battles still differ. The original seeds didn't have this. The analysis reports whether such seeds came out alike.
 - The two contests share random numbers, as before.
 - It is still one game with three maps and one strength of penalty.

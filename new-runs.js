@@ -5,14 +5,15 @@
 const fs = require('fs'), path = require('path');
 const { measures, CONDITIONS } = require('./experiment.js');
 const GROUPS = { ...CONDITIONS, G: ['none', 1] };   // AI 2's people limit, and the penalty for hiding
-const SEEDS = Array.from({ length: 30 }, (_, i) => 11 + i), ROUNDS = 300, FOLDER = 'results-new';
+// Tables show the seeds as 11 to 40. The real seeds are 100,000 times that, so that no two runs share the random changes used to train the networks (see PROTOCOL.md).
+const SEEDS = Array.from({ length: 30 }, (_, i) => 11 + i), STEP = 100000, ROUNDS = 300, FOLDER = 'results-new';
 const MAIN_END = 150, KEEP = [130, 135, 140, 145, 150, 280, 285, 290, 295, 300];   // the main results use rounds 130 to 150, and rounds 280 to 300 are extra
 
 function list(mode) {
-  const row = (group, seed, [limit, ban], rounds, extra) => ({ group, seed, limit, ban, rounds, extra: extra.join(','), name: `${group}-seed${seed}` });
-  if (mode === 'test') return [row('TEST', 999, ['0', 0], 5, [5])];
+  const row = (group, shown, seed, [limit, ban], rounds, extra) => ({ group, shown, seed, limit, ban, rounds, extra: extra.join(','), name: `${group}-seed${shown}` });
+  if (mode === 'test') return [row('TEST', 999, 999, ['0', 0], 5, [5])];
   if (mode !== 'full') throw new Error('The mode must be test or full');
-  return SEEDS.flatMap(s => Object.entries(GROUPS).map(([g, v]) => row(g, s, v, ROUNDS, KEEP)));
+  return SEEDS.flatMap(s => Object.entries(GROUPS).map(([g, v]) => row(g, s, s * STEP, v, ROUNDS, KEEP)));
 }
 
 const total = m => ({ ...m, total_harm_at_ai1_bases: +(m.ai2_attack_harm + m.ai1_defence_harm).toFixed(4) });
@@ -47,25 +48,25 @@ function combine(mode, dir, root = process.cwd()) {
   const test = mode === 'test', planned = list(mode), found = files(dir), all = planned.map(run => { const { S, X, ...r } = look(found, run); return r; });
   const bad = all.filter(r => r.status !== 'finished'), short = all.filter(r => r.extraMissing), strangers = found.filter(x => !planned.some(run => belongs(x.r, run))).map(x => x.file);
   const names = [...new Set(all.flatMap(r => Object.keys(r.values || {})))];
-  const csv = [['kind', 'group', 'seed', 'people_limit', 'penalty', 'status', 'rounds_done', ...names, 'fingerprint'],
-    ...all.map(r => [test ? 'TEST' : 'real', r.group, r.seed, r.limit, r.ban, r.status, r.done, ...names.map(n => r.values?.[n] ?? ''), r.r.fingerprint || ''])].map(l => l.join(',')).join('\n') + '\n';
+  const csv = [['kind', 'group', 'seed', 'real_seed', 'people_limit', 'penalty', 'status', 'rounds_done', ...names, 'fingerprint'],
+    ...all.map(r => [test ? 'TEST' : 'real', r.group, r.shown, r.seed, r.limit, r.ban, r.status, r.done, ...names.map(n => r.values?.[n] ?? ''), r.r.fingerprint || ''])].map(l => l.join(',')).join('\n') + '\n';
   const out = path.join(root, FOLDER); fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'results.csv'), csv);
-  const problems = [...bad.map(r => `- ${r.group}, seed ${r.seed}: ${r.status} after ${r.done} of ${r.rounds} rounds`), ...short.map(r => `- ${r.group}, seed ${r.seed}: finished and counted, but its extra file is missing or incomplete`),
+  const problems = [...bad.map(r => `- ${r.group}, seed ${r.shown}: ${r.status} after ${r.done} of ${r.rounds} rounds`), ...short.map(r => `- ${r.group}, seed ${r.shown}: finished and counted, but its extra file is missing or incomplete`),
     ...strangers.map(f => `- ${f}: does not match any planned run`)].join('\n') || 'None.';
   fs.writeFileSync(path.join(out, 'missing-or-failed.md'), `# Missing or failed runs\n\n${problems}\n`);
   const E = process.env, link = E.GITHUB_RUN_ID ? `${E.GITHUB_SERVER_URL}/${E.GITHUB_REPOSITORY}/actions/runs/${E.GITHUB_RUN_ID}` : 'not run on GitHub', clean = s => String(s ?? '').replace(/[|\r\n]+/g, ' ');
   const entry = `\n## ${singapore(Date.now())} (Singapore): ${test ? 'TEST of the new workflow, not part of the experiment' : 'The new runs in PROTOCOL.md'}\n\n` +
     `**Commit**: \`${(E.GITHUB_SHA || '').slice(0, 7) || 'unknown'}\`. **GitHub Actions run**: ${link}, attempt ${E.GITHUB_RUN_ATTEMPT || 1}.\n\n` +
-    `**Runs**: ${all.length} planned, ${all.length - bad.length} finished, ${bad.length} missing or failed. The results are in \`${FOLDER}/results.csv\`.\n\n` +
+    `**Runs**: ${all.length} planned, ${all.length - bad.length} finished, ${bad.length} missing or failed. The results are in \`${FOLDER}/results.csv\`.${test ? '' : ' The real seeds are 100,000 times the numbers shown.'}\n\n` +
     `| Group | Seed | People limit | Penalty | Status | Rounds | Started (Singapore) | Minutes | Cores | Node | Fingerprint | Error |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n` +
-    all.map(r => `| ${[r.group, r.seed, r.limit, r.ban ? 'yes' : 'no', r.status, `${r.done} of ${r.rounds}`, r.r.start ? singapore(r.r.start) : '', r.r.minutes, r.r.cores, r.r.node, r.r.fingerprint, r.r.error].map(clean).join(' | ')} |`).join('\n') +
+    all.map(r => `| ${[r.group, r.shown, r.limit, r.ban ? 'yes' : 'no', r.status, `${r.done} of ${r.rounds}`, r.r.start ? singapore(r.r.start) : '', r.r.minutes, r.r.cores, r.r.node, r.r.fingerprint, r.r.error].map(clean).join(' | ')} |`).join('\n') +
     `\n\n**Missing or failed runs**\n\n${problems}\n`;
   fs.appendFileSync(path.join(root, 'RUNLOG.md'), entry);
   if (E.GITHUB_STEP_SUMMARY) fs.appendFileSync(E.GITHUB_STEP_SUMMARY, entry);
   return { all, bad, short, strangers };
 }
-module.exports = { list, values, look, files, combine, GROUPS, SEEDS, ROUNDS, KEEP, FOLDER };
+module.exports = { list, values, look, files, combine, GROUPS, SEEDS, STEP, ROUNDS, KEEP, FOLDER };
 
 if (require.main === module) {
   const [, , what, mode, dir] = process.argv;

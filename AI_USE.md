@@ -194,18 +194,19 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 ## Week 2: protocol for the new runs
 
 **Claude suggested in a separate chat, and the student approved**
-- The design: groups A to F again plus G (no limit with the penalty), seeds 11 to 40, 300 rounds, F minus G as the main comparison, the three verdicts, and the extra data to save.
+- The design: groups A to F again plus G (no limit with the penalty), 30 new seeds, 300 rounds, F minus G as the main comparison, the three verdicts, and the extra data to save.
 - Claude also explained the questions the student had to decide, and pointed out mistakes in two of the student's first reasons.
 
 **The student decided**
 - That the smallest gap that matters is 6 points.
-- The three predictions and how sure they are of each. The predictions in `PROTOCOL.md` are the student's words. Their reasons are in `LOGBOOK.md`.
+- The three predictions and how sure they are of each. Claude worded them from the student's answers in a separate chat. Their reasons are in `LOGBOOK.md`.
+- To change prediction 1 on 30 December 2026, before any real run but after seeing the power analysis. It no longer says that the gap will shrink, and went from 80% to 50% sure.
 
 **Claude wrote**
 - `PROTOCOL.md`, `new-runs.js`, `analyse.js`, `checks/power.js`, `.github/workflows/new-runs.yml`, the `--extra` option in `run.js`, and their tests.
 
 **Claude found**
-- That seeds 13 or 26 apart share random numbers in the networks' training. The student had already chosen the seeds, so Claude kept them and reported it.
+- That seeds 13 or 26 apart, among the seeds 11 to 40 first chosen, share random numbers in the networks' training. Claude suggested spacing the seeds out, and the student chose 1,100,000 to 4,000,000 in steps of 100,000.
 
 **Claude decided, for the student to confirm**
 - When a 95% interval makes a prediction "clearly right", "clearly wrong" or "not clear", and that a tie counts as wrong.

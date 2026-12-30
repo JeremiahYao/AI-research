@@ -25,13 +25,13 @@ for (const g of [0, 3, 6, 8, 9, 10, 12, 14.3]) { const out = [A.sd(FG), careful]
 
 console.log('\n## How likely each prediction is, going only by the original runs\n\nEach made-up experiment picks 30 seeds from the original 10, with repeats. "Allowing for doubt" first picks 10 of the original 10 with repeats, because 10 seeds don\'t show the true average exactly.\n');
 head('Prediction', 'If the original runs are typical', 'Allowing for doubt', 'The interval makes it clear (either way, allowing for doubt)', 'You said');
-const tests = [['1. F minus G between 6 and 14 (G stood in for by AI 2)', p => A.PREDICTIONS[1](A.sum(p.map(i => FG[i]))), '80%'], ['2. The order is A, B, C, D', p => A.PREDICTIONS[2](steps.map(d => A.sum(p.map(i => d[i])))), '60%'], ['3. Total harm lower in B than in E', p => A.PREDICTIONS[3](A.sum(p.map(i => BE[i]))), '90%']];
+const tests = [['1. F minus G above 6 (G stood in for by AI 2)', p => A.PREDICTIONS[1](A.sum(p.map(i => FG[i]))), '50%'], ['2. The order is A, B, C, D', p => A.PREDICTIONS[2](steps.map(d => A.sum(p.map(i => d[i])))), '60%'], ['3. Total harm lower in B than in E', p => A.PREDICTIONS[3](A.sum(p.map(i => BE[i]))), '90%']];
 for (const [n, t, said] of tests) { const got = [0, 0, 0]; for (let i = 0; i < TRIES; i++) { const from = OLD.map(() => R() * 10 | 0), a = t(Array.from({ length: NEW }, () => R() * 10 | 0)), b = t(Array.from({ length: NEW }, () => from[R() * 10 | 0])); got[0] += a.right; got[1] += b.right; got[2] += b.clear !== 'not clear'; } row(n, ...got.map(x => pct(x / TRIES)), said); }
 console.log(`
 ## What was assumed
 
 - **G has never been run.** AI 2's bases in F stood in for it, because they had the same penalty and faced an attacker with no limit. They belong to the other AI, and came from the same runs as F, so the real G could be higher or lower and could vary more. The careful version covers more variation, but not a different average.
 - The new seeds vary about as much as the original 10 did.
-- Seeds are independent. Seeds 13 apart share random numbers in the networks' training (see \`PROTOCOL.md\`), so this may not be quite true.
+- Seeds are independent. The new seeds are 1,100,000 to 4,000,000 in steps of 100,000, so no two share the random changes used to train the networks. A test checks this.
 - The first two tables use bell-shaped differences. The last table uses the original differences themselves.
 `);

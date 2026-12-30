@@ -1,7 +1,7 @@
 // The analysis in PROTOCOL.md, written before any of the new runs. It trains nothing and changes no result.
 // Use: node analyse.js DIR            reads the full run files of the new runs in DIR
 //      node analyse.js DIR original   does the same for the original 60 runs
-// It prints the report. The extra check with different shuffles takes a minute or two.
+// It prints the report. The extra check with different shuffles takes about a minute.
 const fs = require('fs'), path = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const N = require('./new-runs.js'), OLD = require('./experiment.js'), { read } = require('./engine.js');
@@ -54,8 +54,8 @@ if (!isMainThread && workerData?.shuffles) {
 async function otherShuffles(runs) {
   const jobs = [], where = [];
   for (const run of runs) {
-    // New runs saved the bases of every exam. The original runs only kept the final ones.
-    const exams = run.X ? run.X.saved.map(o => [o.round, o.ai[0].bases]) : [[run.S.round, run.S.ai[0].pops.map(l => [...l].sort((x, y) => (x.f ?? 9) - (y.f ?? 9)).slice(0, 4).map(p => p.b))]];
+    // New runs saved the bases of every exam. The main score only uses those up to round 150. The original runs only kept the final ones.
+    const exams = run.X ? run.X.saved.filter(o => o.round <= 150).map(o => [o.round, o.ai[0].bases]) : [[run.S.round, run.S.ai[0].pops.map(l => [...l].sort((x, y) => (x.f ?? 9) - (y.f ?? 9)).slice(0, 4).map(p => p.b))]];
     for (const [round, bases] of exams) { where.push({ run, round }); jobs.push(bases.flatMap((l, m) => l.map((b, i) => ({ m, b, first: 1000 + 200 * ((('ABCDEFG'.indexOf(run.group) * 100 + run.seed) * 10 + Math.max(0, N.KEEP.indexOf(round))) * 12 + m * 4 + i) })))); }
   }
   const out = Array(jobs.length); let next = 0;
@@ -96,11 +96,11 @@ function report(rows) {
 }
 async function shuffleReport(runs) {
   const l = await otherShuffles(runs), byRun = new Map();
-  for (const x of l) if (x.round <= 150) { const k = x.group + x.seed; if (!byRun.has(k)) byRun.set(k, { group: x.group, seed: x.seed, e: [] }); byRun.get(k).e.push(x); }
+  for (const x of l) { const k = x.group + x.seed; if (!byRun.has(k)) byRun.set(k, { group: x.group, seed: x.seed, e: [] }); byRun.get(k).e.push(x); }
   const rows = [...byRun.values()].map(r => ({ group: r.group, seed: r.seed, same: mean(r.e.map(x => x.hiding - x.same)), other: mean(r.e.map(x => x.hiding - x.other)) }));
   const wrong = l.filter(x => Math.abs(x.hiding / 100 - x.saved[13]) > .00051 || Math.abs(x.same / 100 - x.saved[15]) > .00051), groups = [...new Set(rows.map(r => r.group))].sort();
   const line = (n, a, b) => [n, ci(sum(a)), ci(sum(b))];
-  return ['## Extra check: different shuffles for each base', `From the bases saved at rounds ${[...new Set(l.filter(x => x.round <= 150).map(x => x.round))].join(', ')}. The saved bases give the same hiding and chance as during training in ${l.length - wrong.length} of ${l.length} exams.`,
+  return ['## Extra check: different shuffles for each base', `From the bases saved at rounds ${[...new Set(l.map(x => x.round))].join(', ')}. The saved bases give the same hiding and chance as during training in ${l.length - wrong.length} of ${l.length} exams.`,
     table(['Hiding minus chance', 'The same 200 shuffles', 'Different shuffles for each base'], [...groups.map(g => line(g, [...pick(rows, g, 'same').values()], [...pick(rows, g, 'other').values()])), ...COMPARE.filter(c => c.every(g => groups.includes(g))).map(([a, b]) => line(`${a} minus ${b}`, gap(rows, a, b, 'same'), gap(rows, a, b, 'other')))]),
     ...(groups.includes('F') && groups.includes('G') ? [`Verdict on F minus G with different shuffles: **${mainVerdict(sum(gap(rows, 'F', 'G', 'other')))}.**`] : [])].join('\n\n') + '\n';
 }

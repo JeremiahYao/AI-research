@@ -506,3 +506,36 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 **Errors**
 - The first try at the software tests failed because the command was written wrongly. No test had run.
 - The audit's first code counted a rounding difference of 0.000000001 as a real one. This was fixed, and no saved number changed.
+
+## 2026-12-30 13:00 (Singapore): E0 finished, plan checked and numbers corrected
+
+**Commit**: `165b886`, branch `claude/e0-audit` (pull request 10, not merged). `main` (`74a3201`, with pull request 9) was merged into the branch in `04b7b01`. Both `RUNLOG.md` entries were kept whole.
+
+**What changed**
+- The plan was moved to `plans/Experimental_Research_Plan_V2.0.docx` without changes (SHA-256 starts `251313d4c38c`) and added to `audit/manifest.csv`, which now lists 169 files.
+- `audit/claims.csv` now includes the past results in the plan.
+- `RESULTS.md`: dated corrections under the command post table and the shuffled bases table. The old tables were kept. The sentences that used the old numbers were updated.
+- `AUDIT.md` and `AI_USE.md` were updated. `audit/near_tie.py` was added.
+- `CLAUDE.md`: 5 seeds and 30 runs changed to 10 and 60, in 3 lines.
+- The game, the training code, `PLAN.md`, `results/`, `LOGBOOK.md` and the plan's contents were not changed.
+
+**Results**
+- Past results quoted in the plan: 27 of 27 match.
+- All claims: 628. 556 match, 26 close, 19 don't match, 3 depend on the shuffles, 12 not recalculated, 12 outside facts.
+- Command post, F above E: 7 of 10 seeds with the 200 shuffles in `PLAN.md`, 6 of 10 with 1,000 new ones. Seed 9 with four new lots of 5,000 shuffles: 0.64, 0.10, -0.30 and 0.06 points.
+
+**Corrections to the entry of 2026-12-27**
+- It said F is higher "in 7 of 10 seeds, not 6". That is not firm. It is 6 or 7, depending on the shuffles.
+- It said the plan was not received. The plan is now saved and checked.
+- The copy of the report it used was an old one, the student says. The current version was not seen.
+
+**The student's current choices, to be confirmed in Week 2**
+- Chance keeps the same 200 shuffles in E1, and is also reported with different shuffles for each base.
+- E5 reuses the E1 runs for A, E and F, and adds one new group: no limit with the penalty.
+- The harm measure is total harm at AI 1's bases, including harm from its own defences.
+
+**Runs**: none. Nothing was trained, apart from the small runs inside the software tests.
+
+**Software tests**: 32 in total, 32 passed, on `04b7b01`. Only documents and the audit's own files changed after that.
+
+**Errors**: none in the runs or tests. The claims script failed four times while the plan was being added, before it wrote anything.

@@ -10,6 +10,7 @@ settings: list of runs and how they were started,.github/workflows/experiment.ym
 settings: list of runs and how they were started,.github/workflows/save-runs.yml,"repository, commit 7a62de4",2179,ed1c36c12c044b5fa9f13dabb63b02035ba2263eb56d87a1fb31d01fe4c9ec85
 settings: list of runs and how they were started,experiment.js,"repository, commit 7a62de4 (identical in 53c3973, the commit that ran)",7294,12cb1f34590d2b3158f1bf02fedaa26b2a45470181a3c05581f71764d85b303e
 predictions and analysis rules,PLAN.md,"repository, commit 7a62de4 (identical in 53c3973, the commit that ran)",8491,f0914a31db8e79a58969dd7cfbc75b67c476229dd32ffc1dad9f0b27b0d7536b
+new research plan (draft),plans/Experimental_Research_Plan_V2.0.docx,"repository, plans/ (added to main in 74a3201, moved without changes)",44926,251313d4c38c8cf14a92fbbb079a73340490485650ab040baf9e61aade3b945c
 log,LOGBOOK.md,"repository, commit 7a62de4",4804,3536fa4d8636f3dfa5d144b06901544f8eb83f4060c8ee07343e0d4eb170bd03
 log,RUNLOG.md,"repository, commit 7a62de4",31095,d11d2821afcdccc824bbe32b6c7fdd975e75cafa18b5c88e504eda1a8615edfb
 results,results/missing-or-failed.md,"repository, commit 7a62de4",32,85d282eb602418b495eae829cfc70a90d7f972b0ff2a0e48b42ddd03830a8605

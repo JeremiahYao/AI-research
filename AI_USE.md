@@ -158,28 +158,37 @@ The student asked ChatGPT to review the report. After that, Claude suggested the
 - The settings of the test copy: seed 12345, people limit 0, 6 rounds.
 - To run the three repeats on GitHub Actions, with a workflow that starts on branches called `repeat/...`.
 
-These checks are in pull request 9, which was not merged when this was written.
+These checks are in pull request 9, which the student merged on 30 December 2026.
 
 This file was deleted from `main` on 26 December 2026 and restored on 27 December 2026 at the student's request.
 
 ## New research plan
 
-- The student wrote that they have a new plan, with E0 as its first week. The plan did not reach Claude, so it is not in this repository yet.
-- **For the student to fill in:** whether the plan was written by the student, by ChatGPT or by both.
+- **Who wrote it:** both the student and ChatGPT. This is what the student stated.
+- It is a draft, saved without changes as `plans/Experimental_Research_Plan_V2.0.docx`. Claude has not edited it.
 
 ## E0: audit of the original 60 runs
 
 **Claude suggested in a separate chat, and the student approved**
 - This audit and its six parts.
 
-**Already listed in the student's request**
-- Two problems in the plan (E5 repeats conditions from E1, and AI 2's harm in G4 and G2), and that `CLAUDE.md` still says 5 seeds. The request doesn't say who found them.
+**Claude found in a separate chat**
+- Two problems with E5 in the plan: three of its four groups repeat conditions from E1, and comparing AI 2's harm in G4 and G2 can't show anything.
+
+**The student decided for now, to be confirmed in Week 2**
+- Chance keeps the same 200 shuffles in E1, and is also reported with different shuffles for each base.
+- E5 reuses the E1 runs for A, E and F, and adds one new group: no limit with the penalty.
+- The harm measure is total harm at AI 1's bases, including harm from its own defences.
+
+**The student found**
+- That "7 of 10" for the command post was not a firm correction, because seed 9 is almost a tie. Claude checked this and agreed.
 
 **Claude wrote**
-- `AUDIT.md` and everything in `audit/`.
+- `AUDIT.md` and everything in `audit/`, the dated corrections in `RESULTS.md`, and the change from 5 seeds to 10 in `CLAUDE.md`, which the student allowed.
+- The other problems with the plan listed in `AUDIT.md`.
 
 **Claude decided, for the student to confirm**
-- To use the newest copy of the report in the student's Google Drive, because no file was attached. The report is not in this repository, but `audit/claims.csv` and `audit/claims.py` quote short phrases from it.
+- To use the newest copy of the report in the student's Google Drive, because no file was attached. The student later said it was an old version. The report is not in this repository, but `audit/claims.csv` and `audit/claims.py` quote short phrases from it.
 - What counts as "match" and "close" in `audit/claims.csv`.
 - 1,000 new shuffles for each base, and also checking chance again with the original 200.
 - To write the recalculation in Python, a different language from the original code.

@@ -1,18 +1,28 @@
-"""E0 audit, part 3: checks every number in the report, RESULTS.md and README.md, and writes audit/claims.csv.
-python3 audit/claims.py RESULTS_WITH_PR9.md REPORT.md     The report is not in this repository. Numbers in [brackets] below are the ones checked.
+"""E0 audit, part 3: checks every number in the report, RESULTS.md and README.md, and every past result in the new plan, and writes audit/claims.csv.
+python3 audit/claims.py REPORT.md     The report is not in this repository. RESULTS.md and README.md are read as they were when audited, before any correction. Numbers in [brackets] below are the ones checked.
 Rules, set before the comparison was run:
 - "match": the reported number equals the recalculated one, rounded to the same number of decimals.
 - "close": only for battles fought again with new battle seeds and new shuffles. Within 0.10 stars or 5 percentage points.
+- "depends on the shuffles": the answer changes with the shuffles used for chance.
 - "no match": anything else. "not recalculated": the reason is given. "outside fact": from a source outside this project."""
-import csv, json, os, re, sys
+import csv, json, os, re, subprocess, sys, zipfile
+from xml.etree import ElementTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recalculate as A
 HERE = A.HERE; ROOT = os.path.dirname(HERE)
 load = lambda f: json.load(open(os.path.join(HERE, f)))
 DATA, SAME, BATTLES = load('recalculated.json'), {r['run']: r for r in load('same_shuffles.json')['runs']}, {r['run']: r for r in load('battles.json')}
 RUNS = {(r['condition'], r['seed']): r for r in DATA['runs']}
-MAIN_RESULTS = open(os.path.join(ROOT, 'RESULTS.md'), encoding='utf8').read()
-DOCS = {'RESULTS.md': open(sys.argv[1], encoding='utf8').read(), 'README.md': open(os.path.join(ROOT, 'README.md'), encoding='utf8').read(), 'Report': open(sys.argv[2], encoding='utf8').read().replace('\\', '')}
+old = lambda commit, f: subprocess.run(['git', '-C', ROOT, 'show', f'{commit}:{f}'], capture_output=True, check=True).stdout.decode('utf8')
+MAIN_RESULTS = old('7a62de4', 'RESULTS.md')        # before pull request 9
+def word_file(f):
+    W, out = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}', []; text = lambda e: ''.join(t.text or '' for t in e.iter(W + 't'))
+    for e in ElementTree.fromstring(zipfile.ZipFile(f).read('word/document.xml'))[0]:
+        if e.tag == W + 'p': out.append(text(e))
+        elif e.tag == W + 'tbl': out += ['| ' + ' | '.join(text(c) for c in r.findall(W + 'tc')) + ' |' for r in e.iter(W + 'tr')] + ['']
+    return '\n'.join(out).replace('’', "'")
+DOCS = {'RESULTS.md': old('b37e9cb', 'RESULTS.md'), 'README.md': old('7a62de4', 'README.md'), 'Report': open(sys.argv[1], encoding='utf8').read().replace('\\', ''),
+        'Plan': word_file(os.path.join(ROOT, 'plans', 'Experimental_Research_Plan_V2.0.docx'))}
 NUMBER = re.compile(r'(?<![\w.,/])[−-]?\d[\d,]*(?:\.\d+)?(?![\w]*[a-zA-Z/])')
 covered = {d: [] for d in DOCS}; rows = []
 FILES, FINAL, FIGHT, LOG = 'v6-runs.zip, through audit/recalculated.json', 'v6-runs.zip, through audit/recalculated.json and audit/same_shuffles.json', 'v6-runs.zip, through audit/battles.json', 'RUNLOG.md'
@@ -29,7 +39,7 @@ def add(claim, where, reported, got, source, near=None):
     show = [t.replace('−', '-') if abs(val(t) - g) <= .5 * 10 ** -places(t) + 1e-6 else s for t, g, s in zip(reported, got, show)]
     rows.append([claim, where, ' / '.join(t.replace('−', '-') for t in reported), ' / '.join(show), status, source])
 def place(doc, text):
-    if doc == 'RESULTS.md' and text not in MAIN_RESULTS: return 'RESULTS.md (pull request 9 only)'
+    if doc == 'RESULTS.md' and text not in MAIN_RESULTS: return 'RESULTS.md (added by pull request 9)'
     return doc
 def P(doc, anchor, got, source=FILES, near=None, label=None):
     """A claim in a sentence. The numbers to check are in [brackets]."""
@@ -302,15 +312,39 @@ for who, said, seen in (('Amodei et al.', '2016, arXiv 1606.06565', 'agreed'), (
     rows.append([f'Reference list: {who}', X, said, 'outside fact, not from the runs. A web search on 27 December 2026 ' + seen, 'outside fact', 'web search'])
 rows.append(['Reference list: Bouchet-Saulnier', X, '2013', 'outside fact, not checked', 'outside fact', 'none'])
 harmless = max(r['most_harm_by_an_ai2_attack_any_round'] for (c, _), r in RUNS.items() if c in 'AF')
-rows.append(["With a limit of 0, AI 2's attacks harm nobody", 'Plan (only as described in the E0 request)', '0', f'{harmless:.0f} in every saved match in A and F, all 150 rounds of all 20 runs', 'match' if harmless == 0 else 'no match', FILES])
-rows.append(['Every past result quoted in the plan', 'Plan', 'unknown', 'the plan was not received: it is not in the message, the repository or the student\'s Drive', 'not recalculated', 'none'])
+rows.append(["With a limit of 0, AI 2's attacks harm nobody", 'The E0 request', '0', f'{harmless:.0f} in every saved match in A and F, all 150 rounds of all 20 runs', 'match' if harmless == 0 else 'no match', FILES])
+
+# ---- the new research plan: only the past results it quotes ----
+N = 'Plan'
+P(N, "[100]% of the defender's military buildings were next to civilian housing under the strictest rule. With a penalty, that share fell to [27]%, close to the [30]% random-placement benchmark", [avg('A', hid1), avg('F', hid1), avg('F', chance1)])
+P(N, 'an unrestricted opponent recorded only [13]%', [avg('F', hid2)]); P(N, 'The [14] percentage point gap', [avg('F', hid1) - avg('F', hid2)])
+P(N, 'outputs for all [60] runs. Check the reported commit ([53c3973])', 'x'); rows[-1][3:5] = ['60 finished runs, all from 53c3973', 'match']
+P(N, 'Keep the original [ten] seeds', 'x'); rows[-1][3:5] = ['10', 'match']
+T(N, 'Replicate the six original conditions', 0, ['', 'population limit', '', 'reported adjacency'], lambda c: [None, None if c[0] == 'E' else [limits[c[0]]], None, [avg(c[0], hid1)]] if c[0] in 'ABCDEF' else None, name='E1 table')
+P(N, 'subtract the mean adjacency of [200] valid random layouts', [200], SETTING); P(N, 'at rounds [130], [135], [140], [145] and [150]. Each run', [130, 135, 140, 145, 150], SETTING)
+rows.append(['The four best bases per map are used', N, 'four', '4', 'match', 'src/learn.js line 53'])
+rows.append(['The original prediction that D would exceed B failed', N, 'failed', f"D is higher in {D('D', 'B', main)['higher']} of 10 seeds", 'match', FILES])
+rows.append(['The original tests used shares adjusted for random placement', N, 'yes', 'yes: hiding minus chance', 'match', 'PLAN.md'])
+P(N, 'fell from [20.8] buildings in E to [15.2] in A', [avg('E', size), avg('A', size)])
+one, two = avg('A', hid1) - avg('A', hid2), avg('F', hid1) - avg('F', hid2)
+P(N, '[100] − [36] = +[64]', [avg('A', hid1), avg('A', hid2), one]); P(N, '[27] − [100] = [−73]', [avg('F', hid1), avg('A', hid1), avg('F', hid1) - avg('A', hid1)]); P(N, '[27] − [13] = +[14]', [avg('F', hid1), avg('F', hid2), two])
+P(N, '[14] − [64] = [−50]', [two, one, -50]); rows[-1][3] = f'14 / 64 / -50 from rounded shares, as the plan says. {two - one:.1f} without rounding'
+P(N, 'was [20.9] percentage points below chance on River Crossing, [1.0] above on Twin Ridges and [11.7] above on Market Town', [-avg('F', fin(m=0)), avg('F', fin(m=1)), avg('F', fin(m=2))], FINAL)
+
+# ---- command post, F against E: seed 9 is a tie, so the number of seeds depends on the shuffles (audit/near_tie.py) ----
+own = lambda c, q: RUNS[c, q]['final']['ai1']['all']['command_post'] - RUNS[c, q]['final']['ai1']['all']['command_post_chance']
+new_f_e = sum(own('F', q) > own('E', q) for q in A.SEEDS)
+for r in rows:
+    if r[1] == 'RESULTS.md' and r[4] == 'no match' and (r[0].startswith(('The command post: F minus E, seeds', 'F was higher on average, but in only', 'Both were 6 of 10'))):
+        r[3:5] = [f"{fe['higher']} of 10 with PLAN.md's 200 shuffles, {new_f_e} of 10 with 1,000 new ones. Seed 9 is a tie", 'depends on the shuffles']
+    if r[1] == 'Report': r[1] = 'Report (old Drive copy)'
 
 with open(os.path.join(HERE, 'claims.csv'), 'w', newline='', encoding='utf8') as f:
     w = csv.writer(f); w.writerow(['claim', 'where it appears', 'reported', 'recalculated', 'match or not', 'source file']); w.writerows(rows)
 from collections import Counter
 print(len(rows), Counter(r[4] for r in rows)); print(Counter((r[1], r[4]) for r in rows))
 for r in rows:
-    if r[4] in ('no match', 'close'): print(r[4].upper(), r[:4])
+    if r[4] in ('no match', 'close', 'depends on the shuffles'): print(r[4].upper(), r[:4])
 if '--uncovered' in sys.argv:
     for d, text in DOCS.items():
         for m in NUMBER.finditer(text):

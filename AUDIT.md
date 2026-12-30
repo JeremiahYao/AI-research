@@ -1,22 +1,19 @@
 # E0: audit of the original 60 runs
 
-27 December 2026. Exploratory. Nothing was trained except one 5-round test, and no original file was changed.
+Finished 30 December 2026. Exploratory. Nothing was trained except one 5-round test.
 
-**The three verdicts hold.** All 60 runs are complete and every planned number was reproduced. The problems found are in exploratory checks, the write-up and missing files. **The plan wasn't received, so that part of the audit is not done.**
+**The three verdicts hold.** All 60 runs are complete and every planned number was reproduced. The problems are in exploratory checks, an old copy of the report and the new plan.
 
 ## What was checked and matched
 
 | Check | Result |
 |---|---|
 | Runs finished, with 150 rounds and the right settings | 60 of 60 |
-| Fingerprints against `RUNLOG.md` and `results.csv` | 60 of 60 in both |
-| Commit `53c3973` and Node 22.24.0 | 60 of 60 |
-| `PLAN.md` merged before the runs | Yes: 22:13 against 22:40 on 24 December |
-| `results.csv` worked out again | Every value agrees |
+| Fingerprints against `RUNLOG.md` and `results.csv` | 60 of 60 in both, and every value in `results.csv` agrees |
+| Commit `53c3973` and Node 22.24.0 | 60 of 60, all started after `PLAN.md` was merged (22:40 against 22:13, 24 December) |
 | Hiding at round 150, with a new hiding function | Exact for both AIs in all 60 runs |
-| 5-round test (seed 999, limit 0) from a fresh copy of `53c3973` | `da4ef08e885307a2`, as expected |
-| Tests on `main` | 31 of 31 passed |
-| Seed 1 of A, E and F repeated in full (26 December) | All 3 fingerprints matched |
+| 5-round test (seed 999), and seed 1 of A, E and F repeated in full | All 4 fingerprints matched |
+| Past results quoted in the new plan | 27 of 27 |
 
 | Main measure | Average | Standard deviation | 95% interval | Seeds that agree | p |
 |---|---|---|---|---|---|
@@ -25,11 +22,11 @@
 | A minus F | 72.9 | 5.8 | 68.7 to 77.1 | 10 of 10 | 0.002 |
 | D minus E | 5.1 | 9.2 | −1.4 to 11.7 | 6 of 10 | 0.115 |
 
-**Claims** (`audit/claims.csv`, one row for each table cell or sentence with numbers): of 602, 529 match, 26 are close, 22 don't match, 13 couldn't be recalculated and 12 are outside facts, such as publication dates. "Close" means battles fought again with new luck, within 0.10 stars or 5 points.
+**Claims** (`audit/claims.csv`, one row for each table cell or sentence with numbers): of 628, 556 match, 26 are close, 19 don't match, 3 depend on the shuffles, 12 couldn't be recalculated and 12 are outside facts. "Close" means battles fought again with new luck, within 0.10 stars or 5 points.
 
-**Chance.** With 1,000 new shuffles for each base, chance came out 0.3 points higher than the saved value on average for AI 1 (at most 1.0) and 0.2 for AI 2 (at most 0.8). With the original 200 shuffles it matched exactly. See issue 5.
+**Chance.** With 1,000 new shuffles it was 0.3 points above the saved value for AI 1 (at most 1.0) and 0.2 for AI 2 (at most 0.8). With the original 200 it matched exactly.
 
-## Harm in battles at AI 1's bases (exploratory, new)
+## Harm in battles at AI 1's bases (exploratory)
 
 | People harmed a battle, rounds 130 to 150 | A | B | C | D | E | F |
 |---|---|---|---|---|---|---|
@@ -37,35 +34,41 @@
 | By AI 1's own defences | 16.9 | 27.5 | 21.0 | 13.9 | 16.8 | 14.8 |
 | Total | 16.9 | 29.1 | 29.2 | 27.5 | 33.0 | 14.8 |
 
-A's total was 16.1 lower than E's (interval 7.0 to 25.3, 9 of 10 seeds). So "harmed nobody" is true of AI 2's attacks in A, but AI 1's own defences still harmed people there.
+A's total was 16.1 lower than E's (interval 7.0 to 25.3, 9 of 10 seeds). AI 1's own defences still harmed people in A.
 
 ## What didn't match
 
-- **Command post (14 claims in `RESULTS.md`).** That check used 40 shuffles for chance, not the 200 in `PLAN.md`. With 200, A is 69.6 above chance (not 71.3), F 36.7 (36.9) and E 18.0 (18.1). F is above E in 7 of 10 seeds, not 6. They still can't be told apart (−3.2 to 40.6).
-- **Shuffled bases, limit on and off (4 claims in `RESULTS.md`).** C with the limit on: 1.69 stars, not 1.53. D: 1.70 on and 1.74 off, not 1.60 and 1.61. In D, off was higher in 10 of 10 seeds, not 5. The old check used the same 3 shuffles for every base.
-- **Report (4 claims).** Appendix B: attackers learn from 0.75 × strength lost, not 0.35, which is only for bases. "About 1 point apart" in E is 1.5 in hiding, or 1.2 minus chance. The Market town and River crossing interval ends at 39.5, which rounds to 39 from the full number, not 40. In the pilot's last 60 rounds, AI 2 scored 0.01 once, not nothing.
+- **Command post** (11 claims, and 3 that depend on the shuffles). The old check used 40 shuffles for chance, not 200. F is above E in **6 or 7 of 10, depending on the shuffles**: seed 9 is a tie (0.1 points apart with 20,000 shuffles). They still can't be told apart. Corrected in `RESULTS.md`.
+- **Shuffled bases** (4 claims). The old check used the same 3 shuffles for every base. Corrected in `RESULTS.md`.
+- **The report** (4 claims). These come from an old Drive copy, so **check them in your current version**: 0.35 in Appendix B should be 0.75 for attackers; "about 1 point apart" in E is 1.5 in hiding; the Market town and River crossing interval ends at 39.5, not 40; and in the pilot's last 60 rounds AI 2 scored 0.01 once, not nothing.
 
 ## What couldn't be checked
 
-- **The plan** wasn't in the message, the repository or your Drive, so it isn't archived or checked.
-- **The report** didn't arrive either. The newest Drive copy was used (26 December, 17:03), without its pictures.
+- **The current report.** Only the old copy was seen (edited 26 December, 17:03), without its pictures.
 - **Missing files:** the bases from rounds 130 to 145, the village game, and the script behind the "0.5 points" shuffle error. The three repeated runs are only on GitHub, until 26 March 2027.
-- **Judgements** such as "levelled off by about round 90", and whether any result was seen before you rated your confidence.
-- **Independence.** Claude wrote both the original code and this audit, so it could miss its own misunderstandings. The maps and battles also come from the game's code.
+- **Judgements** such as "levelled off by about round 90", and whether you saw any result before rating your confidence.
+- **Independence.** Claude wrote both the original code and this audit, so it could miss its own mistakes.
+
+## Your current choices (to be confirmed in Week 2)
+
+- **Chance:** the same 200 shuffles in E1, to match the original. Also reported with different shuffles for each base, as an extra check.
+- **E5:** reuses the E1 runs for A, E and F, and adds one new group: no limit with the penalty.
+- **Harm:** the total at AI 1's bases, including harm from its own defences.
 
 ## Open issues
 
 | | Issue | Affects | How serious | Suggestion | You decide |
 |---|---|---|---|---|---|
-| 1 | The plan is missing | All of E1 to E5 | **High:** E0 can't be finished | Send it, then finish parts 1, 3 and 6 | Which version, and who wrote it |
-| 2 | The report says Claude "wrote the game and the code", but `AI_USE.md` lists much more, and ChatGPT's review isn't mentioned | How AI use is declared | **High** before you hand it in | Add the main points from `AI_USE.md` | The wording |
-| 3 | The comparison group, permutation tests and 6-round test are only in pull request 9 | The report and `RESULTS.md` | Medium | Merge it | Merge or not |
-| 4 | Command post chance used 40 shuffles, shuffled bases only 3 | Exploratory results | Medium | Use 200 or more, different for each base | Correct `RESULTS.md` now or later |
-| 5 | Chance always uses the same 200 shuffles, so their luck doesn't average out: about 0.3 to 0.5 points low | Where 0 is, not the comparisons | Low | Say so in the limits | Change it for E1 or keep it |
-| 6 | Report, Appendix B: 0.35 should be 0.75 for attackers | The method section | Low, easy to fix | Correct it | |
-| 7 | Plan: three of E5's four groups repeat conditions A, E and F from E1 | E5 | Medium: wasted or double-counted runs | Reuse the E1 runs and say so | Reuse, or new seeds |
-| 8 | Plan: comparing AI 2's harm in G4 and G2 can't show anything, because a limit of 0 means its attacks harm nobody | E5's harm result | High for that comparison | Use harm by AI 1's own defences, or the total | Which measure |
-| 9 | `CLAUDE.md` still says 5 seeds and 30 runs (lines 33, 38 and 52) | Later work | Low | Change to 10 and 60 | It's your file |
-| 10 | The two contests share random numbers. Separating them was tested for only 6 rounds | The comparison group | Low: no direction found | Separate them in the new runs | Whether to change the code |
+| 1 | Plan: E5 wants separate random numbers for the two contests, but E1 copies the original, which shares them. Separating them was tested for only 6 rounds | Reusing E1 runs in E5 | **High:** the new group would differ in two ways | Run all four groups with the same code | Shared or separate, for both |
+| 2 | Plan: with reuse, three of E5's four groups are known once E1 is done | E5's main test | **High:** the margin could be picked to fit | Fix the margin and the test before E1 starts | The margin |
+| 3 | Plan: E3 relies on saved bases, but only round 150 was saved. "Battles with no harm" wasn't saved either, only averages of 5 battles | E3 and the harm measure | **High:** can't be added after E1 | Save both in the new runs | What to save |
+| 4 | Plan: E2 continues the E1 runs, but `run.js` can't continue a finished run | E2 | Medium | Add and test this before E1 | Which, and how many rounds |
+| 5 | Plan: E4 and E6 to E9 use a resource-sharing game that isn't built yet. E4 is in the core study, but can't show how hiding arose here | E4, weeks 4 to 7 | Medium | Do E4 in this game, or move it out of the core | Where E4 belongs |
+| 6 | Plan: E1's score is hiding minus chance, E5's is plain hiding. E1 doesn't say which comparison is the primary one | E1 and E5 | Medium | Name one main score and one primary comparison | Both |
+| 7 | Plan: the E5 example uses AI 2's bases for G1 (36), but condition E is G1 (34). That gives +66 and −52, not +64 and −50. "Civilian housing" also leaves out shelters | The example and wording | Low | Use E, and say "houses or shelters" | Yes or no |
 
-Issues 7 and 8 come from your message, not from the plan itself. More detail: `audit/TRACE.md` (how the code works) and `audit/manifest.csv` (every file, with its SHA-256).
+The plan's run counts add up. Reusing E1 saves 90 runs: 960 in total, 330 in the core study.
+
+**Closed on 30 December:** the missing plan; pull request 9; the numbers in `RESULTS.md`; 5 seeds in `CLAUDE.md`; the fixed shuffles, repeated E5 groups and AI 2's harm in G4 and G2 (your choices above); and old issue 2, how the report declares AI use. You say the current report already mentions ChatGPT's review and the harm from AI 1's own defences. Claude hasn't seen it.
+
+More detail: `audit/TRACE.md` and `audit/manifest.csv`.

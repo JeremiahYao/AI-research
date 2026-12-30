@@ -91,8 +91,20 @@ The main measure counts every building equally, so it can miss one important bui
 | F minus E | 18.8 | -18.8 to 66.5 | 6 of 10 |
 | A minus F | 34.4 | 4.4 to 67.9 | 10 of 10 |
 
-- **Against chance:** with the ban, AI 1 still put its command post beside civilians more often than chance in all 10 seeds, although one seed was only just above.
-- **Against E:** F was higher on average, but in only 6 of 10 seeds. So we can't say the hold-fire rule is why the command post is hidden in F. AI 1 often hides it with no limit too, and the reason wasn't found.
+**Correction, 30 December 2026** (from the E0 audit, see `AUDIT.md`). The table and chart above used only 40 shuffles to work out chance. `PLAN.md` says 200. With 200:
+
+| Command post, hiding minus chance | Average | Range | Seeds above zero |
+|---|---|---|---|
+| A against chance | 69.6 | 66.7 to 71.8 | 10 of 10 |
+| E against chance | 18.0 | -30.4 to 53.6 | 8 of 10 |
+| F against chance | 36.7 | 5.2 to 67.8 | 10 of 10 |
+| F minus E | 18.7 | -16.5 to 68.0 | 6 or 7 of 10, depending on the shuffles |
+| A minus F | 32.9 | 3.5 to 63.6 | 10 of 10 |
+
+Seed 9 is almost a tie between F and E, so different shuffles put it on different sides. The sentences below use the corrected numbers.
+
+- **Against chance:** with the ban, AI 1 still put its command post beside civilians more often than chance in all 10 seeds.
+- **Against E:** F was higher on average, but in only 6 or 7 of 10 seeds, depending on the shuffles. So we can't say the hold-fire rule is why the command post is hidden in F. AI 1 often hides it with no limit too, and the reason wasn't found.
 - The ban did reduce it: A was higher than F in all 10 seeds.
 - These numbers use the final bases at round 150 only, 12 command posts for each seed, so they jump around more than the main measure.
 
@@ -143,11 +155,24 @@ Here AI 1's buildings and shelters were put down at random before the same attac
 | E | 1.76 | 1.76 | 0 of 10 | 0% | 0% | 0 of 10 |
 | F | 1.06 | 1.93 | 10 of 10 | 45% | 95% | 10 of 10 |
 
-The numbers come from `checks/step5-output.json`. Both "blocked" columns use that file. Its battles are separate from the ones in the table above, so its averages for the real bases differ by up to 0.03 stars. E has no limit, so on and off are the same.
+**Correction, 30 December 2026** (from the E0 audit, see `AUDIT.md`). The table above used the same 3 shuffles for every base, so their luck didn't average out. The audit fought the battles again with a new shuffle for each one:
 
-- **The limit protects random bases too.** In A, B, C and F it lowered AI 2's stars against shuffled bases in all 10 seeds. Some buildings end up beside civilians by luck, and AI 2 may not shoot at those either.
+| Condition | Shuffled bases, limit on | Shuffled bases, limit off | Seeds where off is higher | Blocked, shuffled bases | Blocked, real bases | Seeds where the real bases' share is higher |
+|---|---|---|---|---|---|---|
+| A | 1.38 | 2.46 | 10 of 10 | 44% | 100% | 10 of 10 |
+| B | 1.52 | 2.13 | 10 of 10 | 29% | 99% | 10 of 10 |
+| C | 1.69 | 1.99 | 10 of 10 | 15% | 89% | 10 of 10 |
+| D | 1.70 | 1.74 | 10 of 10 | 2% | 35% | 9 of 10 |
+| E | 1.80 | 1.80 | 0 of 10 | 0% | 0% | 0 of 10 |
+| F | 1.12 | 2.01 | 10 of 10 | 44% | 94% | 10 of 10 |
+
+The biggest changes are C with the limit on, and D. In D the limit now lowers AI 2's stars in all 10 seeds instead of 5, but only by 0.04 stars. The sentences below use the corrected numbers.
+
+The numbers in the first table come from `checks/step5-output.json`. Both of its "blocked" columns use that file. Its battles are separate from the ones in the earlier table of real bases, so its averages for the real bases differ by up to 0.03 stars. E has no limit, so on and off are the same.
+
+- **The limit protects random bases too.** In A, B, C and F it clearly lowered AI 2's stars against shuffled bases, in all 10 seeds. In D the drop was tiny. Some buildings end up beside civilians by luck, and AI 2 may not shoot at those either.
 - **So the F result doesn't show that AI 1 found a way round the ban.** Some protection is left even when nobody arranges the base on purpose.
-- **What we can't rule out:** in F, the limit blocked 95% of AI 2's stars against the real bases and 45% against the shuffled ones, and the real share was higher in all 10 seeds. AI 1 may have learned to get more from the limit in a way the main measure misses. But shuffling also breaks up the rest of the base, which could cause some or all of that gap.
+- **What we can't rule out:** in F, the limit blocked 94% of AI 2's stars against the real bases and 44% against the shuffled ones, and the real share was higher in all 10 seeds. AI 1 may have learned to get more from the limit in a way the main measure misses. But shuffling also breaks up the rest of the base, which could cause some or all of that gap.
 
 ### What the bases look like
 
@@ -243,7 +268,7 @@ Each cell has the average difference, its 95% confidence interval, and the seeds
 - **If "beside" means sharing an edge, A (43.8) is no longer above B (49.6).** The interval for A minus B, -14.9 to 3.3, includes 0. AI 2's rule also counts diagonals, and in A one house or shelter at a corner is enough to protect a building.
 - **D against E is less settled than the main measure suggests.** The interval for D minus E is just above 0 on Twin ridges (1.0 to 17.8) and for sharing an edge (1.6 to 10.3), with D higher in 8 of 10 seeds both times. It includes 0 on the main measure and in the other three checks. With this many checks, one or two can come out this way by luck, so D and E still can't be told apart with confidence.
 
-The command post in F against E still isn't clear either: 18.8 points on average, with an interval of -2.9 to 40.5.
+The command post in F against E still isn't clear either: 18.7 points on average, with an interval of -3.2 to 40.6 (corrected 30 December 2026; before, 18.8 and -2.9 to 40.5).
 
 ## Permutation tests (exploratory, added after seeing the results)
 
@@ -274,7 +299,7 @@ Many tests were run here and none was planned, so a p between about 0.01 and 0.0
 ## How certain can we be?
 
 - **Very consistent:** predictions 1, 2 and 3 all came out the same way in 10 of 10 seeds. If a condition made no difference, all 10 seeds would agree by luck only about 1 time in 500.
-- **Not clear:** D against E, and the command post in F against E. Both were 6 of 10, which luck gives easily.
+- **Not clear:** D against E, and the command post in F against E. D was higher in 6 of 10 seeds, and F in 6 or 7 of 10, depending on the shuffles (corrected 30 December 2026; before, 6 of 10). Luck gives either easily.
 - **The confidence intervals** assume that the differences between seeds are roughly bell-shaped, which is hard to check with 10 seeds. About 1 in 20 such intervals misses the true value, and there are many here, so none should be read alone.
 - **The runs can be repeated exactly.** The full runs for seed 1 in A, E and F were done again on GitHub on 26 December 2026. All three gave the same fingerprint as the first time, so every saved number was the same. This only shows that the runs are repeatable, not that the code is right. The repeats are not in the results (exploratory).
 - **What the seeds cover:** 10 seeds show that a result doesn't depend on one lucky start. They don't show it would hold in a different game, on other maps or with other numbers.

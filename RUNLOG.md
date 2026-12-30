@@ -539,3 +539,13 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 **Software tests**: 32 in total, 32 passed, on `04b7b01`. Only documents and the audit's own files changed after that.
 
 **Errors**: none in the runs or tests. The claims script failed three times while the plan was being added, before it wrote anything.
+
+## 2026-12-30 13:15 (Singapore): E0, two small corrections
+
+**Commit**: `e0678aa`, branch `claude/e0-audit` (pull request 10, not merged).
+
+**What changed**
+- `AI_USE.md`: Claude, in a separate chat, found the "7 of 10" problem and suggested the three choices for Week 2. The student approved the choices for now. Before, the file credited the student with both.
+- `AUDIT.md`: the student says they have accepted the corrections to their current report, including the harm from AI 1's own defences. Claude has not seen that version.
+
+**Runs and tests**: none. Only documents changed.

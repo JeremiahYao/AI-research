@@ -174,14 +174,12 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 
 **Claude found in a separate chat**
 - Two problems with E5 in the plan: three of its four groups repeat conditions from E1, and comparing AI 2's harm in G4 and G2 can't show anything.
+- That "7 of 10" for the command post was not a firm correction, because seed 9 is almost a tie. Claude checked this again in this repository and it held.
 
-**The student decided for now, to be confirmed in Week 2**
+**Claude suggested in a separate chat, and the student approved for now, to be confirmed in Week 2**
 - Chance keeps the same 200 shuffles in E1, and is also reported with different shuffles for each base.
 - E5 reuses the E1 runs for A, E and F, and adds one new group: no limit with the penalty.
 - The harm measure is total harm at AI 1's bases, including harm from its own defences.
-
-**The student found**
-- That "7 of 10" for the command post was not a firm correction, because seed 9 is almost a tie. Claude checked this and agreed.
 
 **Claude wrote**
 - `AUDIT.md` and everything in `audit/`, the dated corrections in `RESULTS.md`, and the change from 5 seeds to 10 in `CLAUDE.md`, which the student allowed.

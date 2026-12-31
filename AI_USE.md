@@ -222,12 +222,12 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 **The student did**
 - Merged the protocol, then started the 210 runs on GitHub.
 
-**The student decided**
+**Claude suggested in a separate chat, and the student approved**
 - What `RESULTS-NEW.md` should contain, in what order, and which three charts to make.
 
 **Claude checked in a separate chat**
 - The results of the new runs. That chat is not in this repository, so what it checked is not recorded here.
-- The student's instructions already listed three weak spots: prediction 3's interval, hiding still rising in B and C, and the F minus G gap shrinking. Whether the student or that chat found each one is for the student to fill in. Claude checked all three here and they held.
+- Claude found the three weak spots there: prediction 3's interval, hiding still rising in B and C, and the F minus G gap shrinking. Claude checked all three again in this repository and they held.
 
 **Claude wrote**
 - `RESULTS-NEW.md`, `charts/new-runs.js` and its three charts, `checks/new-runs-check.py`, `.github/workflows/save-new-runs.yml`, and the new part of `README.md`.

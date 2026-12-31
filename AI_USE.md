@@ -241,3 +241,19 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 - To describe prediction 3 as "clearly right, but only just". "Clearly right" is what the protocol's rule gives.
 - Which exploratory results to put under "Surprises".
 - To save the run files with a workflow that starts from the branch `keep/new-runs`, because this session could not download them from GitHub Actions.
+
+## Week 2: why AI 1's own defences harm more people in B
+
+**Claude suggested in a separate chat, and the student approved**
+- The question, and refighting all 8 combinations of bases, attackers and limit. That chat had already tried it. The student asked Claude here to work it out again without assuming an answer. Claude here was not told what that chat found.
+
+**Claude wrote**
+- `checks/defence-harm.js`, its output, and the section in `RESULTS-NEW.md`.
+
+**Claude found**
+- That the extra harm needs B's bases and the limit together, and the likely reason.
+- That surviving defences alone don't explain it. Claude expected they would until the second what-if test showed otherwise.
+
+**Claude decided, for the student to confirm**
+- To pair bases and attackers from the same seed and round, and to fight each battle the way training matches are fought.
+- To add the two what-if tests, the extra measures and the second way of fighting. The student didn't ask for these.

@@ -863,3 +863,29 @@ None.
 **Software tests**: not run again, because only `AI_USE.md` and this file changed.
 
 **Errors**: none.
+
+## 2026-12-31 12:25 (Singapore): Exploratory, harm by AI 1's own defences in B and E
+
+**Commit**: `3af8a93`, then the one with this entry. Branch `claude/why-b-defence-harm`, made from `main` at `1db8c17`.
+
+**What changed**
+- New: `checks/defence-harm.js` and `checks/defence-harm-output.md`.
+- Added: an exploratory section in `RESULTS-NEW.md`, and a section in `AI_USE.md`.
+- Not changed: every result already in `RESULTS-NEW.md`, `PROTOCOL.md`, `LOGBOOK.md`, `src/`, `results/` and `results-new/`.
+
+**Settings**: bases and attackers saved after rounds 130, 135, 140, 145 and 150 in B and E, from the Release `new-runs`. All 3 maps, limit 8 and off, all 8 combinations. Bases and attackers paired by seed and round.
+
+**Seeds**: 11 to 40 (really 1,100,000 to 4,000,000 in steps of 100,000).
+
+**Results**, people harmed by AI 1's own defences in each battle, with 95% intervals
+- Bases / attackers / limit: B/B/8 25.3 (22.2 to 28.4), B/B/off 15.0 (13.3 to 16.6), B/E/8 20.8 (18.2 to 23.3), B/E/off 13.6 (11.9 to 15.4), E/B/8 15.3 (13.8 to 16.7), E/B/off 16.0 (14.4 to 17.7), E/E/8 14.4 (13.0 to 15.9), E/E/off 15.8 (14.1 to 17.5).
+- Limit 8 minus off: 8.7 (6.4 to 11.1) with B's bases, -1.0 (-1.7 to -0.4) with E's.
+- What-if tests with B's bases, compared with limit off: limit 8 with defences silenced 2.0 (0.4 to 3.6), limit off with unbreakable defences -1.1 (-2.4 to 0.2).
+
+**Check**: the refights gave the same stars and harm as the matches saved in training in 300 of 300 matches.
+
+**Runs**: no training was started, apart from the small runs inside the software tests.
+
+**Software tests**: 41 in total, 41 passed.
+
+**Errors**: two early versions of the script stopped with an error and gave no results. In one, a note had the same name as something the battle code uses. The notes are now kept outside the battle.

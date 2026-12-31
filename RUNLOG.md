@@ -849,3 +849,17 @@ None.
 **Software tests**: 41 in total, 41 passed.
 
 **Errors**: the first draft of `RESULTS-NEW.md` said A's best bases had a perfect score. A check showed that their scores are very close to 0 but not exactly 0, so the explanation was corrected before it was committed.
+
+## 2026-12-31 12:02 (Singapore): Two corrections to AI_USE.md
+
+**Commit**: `e2e89dd`, then the one with this entry. Branch `claude/new-runs-results` (pull request 13, not merged).
+
+**What changed**, both told to Claude by the student
+- Claude found the three weak spots in a separate chat. Before, `AI_USE.md` left open who found them.
+- Claude suggested the contents and order of `RESULTS-NEW.md` and the three charts in that chat, and the student approved them. Before, `AI_USE.md` said the student decided them.
+
+**Settings, seeds and results**: no change. No runs were started.
+
+**Software tests**: not run again, because only `AI_USE.md` and this file changed.
+
+**Errors**: none.

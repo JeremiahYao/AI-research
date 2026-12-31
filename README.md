@@ -16,18 +16,17 @@ Two AIs trained against each other in 60 runs: 6 conditions with the same 10 see
 
 ## New runs with 30 new seeds
 
-I fixed the rules in [PROTOCOL.md](PROTOCOL.md) first, then ran 210 new runs of 300 rounds. They add a group with the penalty but no limit (G). Everything is in [RESULTS-NEW.md](RESULTS-NEW.md).
+I fixed the rules in [PROTOCOL.md](PROTOCOL.md), then ran 210 new runs of 300 rounds. The original pattern came back.
 
-- **The original pattern came back.**
-- **The rule still mattered with the penalty (the ban).** The AI hid 13.6 points more when the attacker had the rule (95% interval 11.5 to 15.7). With longer training the gap shrank to 8.4.
-- **A limit of 8 lowered total harm compared with no limit, but only just,** and it wasn't clear after longer training. The attacker harmed fewer people, but the defender's own defences harmed more.
+- **The rule still mattered with the ban.** The AI hid 13.6 points more when the attacker had the rule (95% interval 11.5 to 15.7). With longer training the gap shrank to 8.4.
+- **A limit of 8 lowered total harm, but only just,** and not clearly after longer training. The attacker harmed fewer people, but the defender's own defences harmed more.
 
 ## Limits
 
 - One simplified game, three maps, two AIs and one strength of ban.
 - A is at the maximum the measure can show, so the real gap could be larger.
 - Hiding was still rising after round 150 with limits of 8 and 16, so those results depend on when training stops.
-- Some checks were chosen after seeing the results. They are labelled exploratory.
+- Checks chosen after seeing the results are labelled exploratory.
 
 ## Repeat the runs
 

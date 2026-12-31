@@ -820,3 +820,32 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 **Missing or failed runs**
 
 None.
+
+## 2026-12-31 11:30 (Singapore): Results of the new runs
+
+**Commits**: `31ad2ed`, `f900343` and `414000b`, then the one with this entry. Branch `claude/new-runs-results`, made from `main` at `f8c5287` with `results/new-runs` merged in.
+
+**What changed**
+- New: `RESULTS-NEW.md`, `results-new/analysis.md` (the output of `analyse.js`, saved unchanged), `charts/new-runs.js` and its three charts, `checks/new-runs-check.py` and its output, `.github/workflows/save-new-runs.yml`.
+- Updated: `README.md` and `AI_USE.md`.
+- Not changed: `PROTOCOL.md`, `analyse.js`, `PLAN.md`, `src/`, `results/`, `LOGBOOK.md`, and the numbers in `results-new/`.
+
+**Release**: `new-runs`, made by GitHub run 52892607847. 210 of 210 runs matched their fingerprint in this file and had a complete extra file. `new-runs.zip`, 94,172,038 bytes, SHA-256 `f5a7b1a79ea76a6bf0c57c105bf6621c6083a9ba1571dc3472713b7669f0bf28`. The Release `v6-runs` still has the same SHA-256 as before.
+
+**Settings and seeds analysed**: groups A to G, seeds 11 to 40 (really 1,100,000 to 4,000,000 in steps of 100,000), 300 rounds. 210 planned, 210 finished, 210 counted.
+
+**Results, rounds 130 to 150, with 95% intervals**
+- F minus G: 13.6 (11.5 to 15.7). Verdict by the rule in `PROTOCOL.md`: the rule still matters. With different shuffles: 13.5 (11.4 to 15.6), same verdict.
+- Prediction 1: clearly right. Prediction 2: clearly right, A minus B 22.2 (18.5 to 25.9), B minus C 25.9 (21.0 to 30.9), C minus D 12.2 (8.2 to 16.2). Prediction 3: clearly right, B minus E -4.0 (-7.9 to -0.1).
+- Rounds 280 to 300, extra: F minus G 8.4 (6.4 to 10.4), harm B minus E -3.0 (-6.5 to 0.5).
+
+**Checks**
+- Separate code in Python gave the same main score, late score and harm as `results-new/results.csv` in 210 of 210 runs.
+- The mirror test gave 0 warnings.
+- `analyse.js` gave the same output when run a second time.
+
+**Runs**: no training was started, apart from the small runs inside the software tests.
+
+**Software tests**: 41 in total, 41 passed.
+
+**Errors**: the first draft of `RESULTS-NEW.md` said A's best bases had a perfect score. A check showed that their scores are very close to 0 but not exactly 0, so the explanation was corrected before it was committed.

@@ -257,3 +257,22 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 **Claude decided, for the student to confirm**
 - To pair bases and attackers from the same seed and round, and to fight each battle the way training matches are fought.
 - To add the two what-if tests, the extra measures and the second way of fighting. The student didn't ask for these.
+
+## Week 2: protocol for the longer runs
+
+**Claude suggested in a separate chat, and the student approved**
+- Running F and G for longer, to test whether the gap keeps shrinking.
+
+**The student decided**
+- Prediction 1, that the gap will shrink, and how sure they are of it (75%).
+- Prediction 2, that the gap will be 6 or less at rounds 580 to 600, and how sure they are of it (55%).
+
+**Claude wrote**
+- `PROTOCOL-600.md`, from the student's instructions.
+- `longer-runs.js`, `analyse-600.js`, `checks/power-600.js`, `.github/workflows/longer-runs.yml`, the `--mark` option in `run.js`, and their tests.
+
+**Claude decided, for the student to confirm**
+- That a seed whose first 300 rounds don't match the old run still counts and isn't run again, and that the result is also given without it.
+- When the 95% interval makes prediction 2 "clearly right" or "clearly wrong". It is the same kind of rule as for the other predictions.
+- To compare the first 300 rounds in two ways: a fingerprint of the full state after round 300, and every exam, match and saved base.
+- To report rounds 430 to 450 as extra.

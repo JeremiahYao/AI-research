@@ -45,6 +45,41 @@ These are separate sets and were never added together.
 
 Compared with E, a limit of 8 cut the harm from AI 2's attacks by 13.4 people a battle. But AI 1's own defences harmed 9.4 more, which cancelled most of the gain (exploratory).
 
+## Why do AI 1's own defences harm more people in B? (exploratory)
+
+This check was added after the results were known. It isn't in `PROTOCOL.md`, and nothing was trained. It refights battles with the bases and attackers saved after rounds 130, 135, 140, 145 and 150, on all 3 maps and for all 30 seeds. "Off" means AI 2 has no limit. The refights gave the same stars and harm as training in all 300 matches that could be compared.
+
+| Bases | Attackers | Limit | Harm by AI 1's own defences | Harm by AI 2's attacks | AI 2's stars | Battle length, seconds | AI 1's defences surviving |
+|---|---|---|---|---|---|---|---|
+| B | B | 8 | **25.3** (22.2 to 28.4) | 2.4 (1.8 to 2.9) | 0.03 (0.02 to 0.05) | 56.7 (49.3 to 64.1) | 8.8 (8.5 to 9.1) |
+| B | B | Off | 15.0 (13.3 to 16.6) | 62.5 (58.0 to 67.1) | 2.09 (1.94 to 2.23) | 49.5 (46.1 to 53.0) | 3.3 (2.7 to 3.8) |
+| B | E | 8 | **20.8** (18.2 to 23.3) | 2.3 (1.7 to 2.8) | 0.03 (0.01 to 0.05) | 63.0 (55.0 to 71.0) | 9.0 (8.6 to 9.4) |
+| B | E | Off | 13.6 (11.9 to 15.4) | 62.6 (57.9 to 67.3) | 2.02 (1.87 to 2.17) | 47.6 (45.0 to 50.3) | 3.5 (2.9 to 4.1) |
+| E | B | 8 | 15.3 (13.8 to 16.7) | 6.7 (6.2 to 7.1) | 0.57 (0.47 to 0.67) | 48.4 (45.4 to 51.4) | 8.4 (8.0 to 8.7) |
+| E | B | Off | 16.0 (14.4 to 17.7) | 16.0 (14.7 to 17.3) | 0.75 (0.63 to 0.87) | 48.4 (45.3 to 51.6) | 7.7 (7.2 to 8.1) |
+| E | E | 8 | 14.4 (13.0 to 15.9) | 6.3 (5.7 to 6.9) | 0.49 (0.42 to 0.57) | 43.0 (39.6 to 46.5) | 8.6 (8.3 to 8.9) |
+| E | E | Off | 15.8 (14.1 to 17.5) | 16.7 (15.3 to 18.1) | 0.62 (0.54 to 0.70) | 43.1 (40.5 to 45.8) | 8.0 (7.7 to 8.3) |
+
+B's bases start with 11.1 defences on average, and E's with 14.7.
+
+**The extra harm needs B's bases and the limit together.** With B's bases, the limit added 8.7 people harmed by AI 1's own defences (6.4 to 11.1). With E's bases it added none, and even lowered it slightly (-1.0, -1.7 to -0.4). With the limit off, B's bases weren't clearly different from E's (-1.6, -3.4 to 0.2). B's attackers added 4.5 more than E's (1.7 to 7.4), but not clearly in the other three pairings.
+
+**The likely reason:**
+- B's bases put 71.5% of their defences where the limit protects them. In E's bases it is 16.4%.
+- So AI 2 can't destroy most of B's defences. 84% survive, against 25% with the limit off.
+- AI 2's ground units also stop to shoot much less, 15% of their time against 46%. They keep moving through the base while the defences fire at them.
+- More of those shots land beside civilians, 56 a battle against 32. Each one harms about the same number of people as before. Most of the harm is from mortars.
+
+**Two what-if tests, with B's bases, suggest that both parts are needed.** They break the game's rules on purpose.
+- With the limit on, defences stopped firing at the moment they were destroyed in the same battle without it. That removed most of the extra harm, 6.7 of the 8.7.
+- With the limit off, defences couldn't be damaged. That did not bring the extra harm back (-1.1, -2.4 to 0.2). So surviving defences alone don't explain it.
+
+**What doesn't explain it:** B has fewer defences than E, not more. The number of people is the same. Battles were longer with the limit, but 5.8 of the extra 8.7 came in the first 20 seconds. AI 2 harming people before the defences could explains only about 1 of the 8.7.
+
+**The limit still protected people.** Without it, AI 2's attacks on B's bases harmed about 60 more people a battle.
+
+**Weak spots:** AI 2 never trained with these swapped bases and limits, so it might learn to do better. The time its units spent beside civilians didn't clearly change, only the shots landing there. This doesn't explain A, where the limit is stricter but AI 1's own defences harmed only 17.1. A second way of fighting the battles gave the same pattern. Everything is in `checks/defence-harm-output.md`.
+
 ## Longer training: rounds 280 to 300 (extra)
 
 These can't change a verdict. The original runs stopped at round 150.

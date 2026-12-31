@@ -4,6 +4,7 @@
 // AI 1 never has a limit.
 // Progress is saved after every round, in a file ending in .partial.json until the run is finished.
 // A second file, ending in .record.json, says how the run went. Add --hours 5 to stop safely after the round that passes 5 hours.
+// Add --mark 300 to also note the fingerprint after round 300 in the record. It is the same as the fingerprint of a 300-round run with the same settings.
 // Add --extra 130,135 to also save both AIs' best bases, plans and networks after those rounds, in a file ending in .extra.json. This only reads the training, never changes it.
 const { isMainThread } = require('worker_threads');
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
@@ -24,13 +25,14 @@ const extra = S => ({ round: S.round, ai: S.ai.map(a => ({ bases: a.pops.map(l =
 async function main() {
   const { values: a } = parseArgs({ options: {
     seed: { type: 'string' }, limit: { type: 'string' }, ban: { type: 'string', default: '0' }, rounds: { type: 'string', default: '5' },
-    cores: { type: 'string', default: String(os.availableParallelism()) }, hours: { type: 'string', default: '0' }, extra: { type: 'string', default: '' }, out: { type: 'string' } } });
+    cores: { type: 'string', default: String(os.availableParallelism()) }, hours: { type: 'string', default: '0' }, extra: { type: 'string', default: '' }, mark: { type: 'string' }, out: { type: 'string' } } });
   const whole = (name, min, max) => { const v = Number(a[name]); if (!a[name] || !Number.isInteger(v) || v < min || v > max) throw new Error(`--${name} must be a whole number from ${min} to ${max}`); return v; };
   const seed = whole('seed', 0, 999999999), ban = whole('ban', 0, 1), rounds = whole('rounds', 1, 100000), cores = whole('cores', 1, 256);
   const limit = a.limit === 'none' ? null : whole('limit', 0, 1000), hours = Number(a.hours);
   if (!a.hours || !(hours >= 0)) throw new Error('--hours must be 0 (no time limit) or more');
   const keep = a.extra ? a.extra.split(',').map(Number) : [];
   if (!keep.every(v => Number.isInteger(v) && v >= 1 && v <= rounds)) throw new Error('--extra must be round numbers up to --rounds, with commas between them');
+  const mark = a.mark === undefined ? null : whole('mark', 1, rounds);
   const out = a.out ?? path.join(__dirname, 'runs', `v${VERSION}-seed${seed}-limit${a.limit}-ban${ban}-round${rounds}.json`);
   const base = out.replace(/\.json$/, ''), partial = base + '.partial.json', record = base + '.record.json', extraFile = base + '.extra.json';
   for (const f of [out, partial, record, ...(keep.length ? [extraFile] : [])]) if (fs.existsSync(f)) throw new Error(`${f} already exists. Runs are never overwritten, so move it or choose another --out.`);
@@ -43,7 +45,7 @@ async function main() {
   note({});
   try {
     const S = await train({ seed, limit, ban, rounds, cores, stop: () => hours && minutes() >= hours * 60, onRound: s => {
-      save(partial, JSON.stringify(s)); if (keep.includes(s.round)) { kept.saved.push(extra(s)); save(extraFile, JSON.stringify(kept)); } note({ done: s.round }); console.log(`round ${s.round} of ${rounds}, ${minutes()} minutes`);
+      save(partial, JSON.stringify(s)); if (keep.includes(s.round)) { kept.saved.push(extra(s)); save(extraFile, JSON.stringify(kept)); } note({ done: s.round, ...(s.round === mark ? { mark: { round: mark, fingerprint: fingerprint(s) } } : {}) }); console.log(`round ${s.round} of ${rounds}, ${minutes()} minutes`);
     } });
     if (S.round < rounds) { note({ status: 'stopped early' }); console.log(`Stopped safely after round ${S.round}, at the time limit.`); process.exitCode = 1; return; }
     fs.renameSync(partial, out);   // the same format as the page's results file, so the page can open it

@@ -1,0 +1,131 @@
+# Runs the longer runs in PROTOCOL-600.md: groups F and G x 30 seeds, one job for each of the 60 runs, 600 rounds each.
+# It only starts by hand: Actions tab, "Longer runs", "Run workflow". Pushing a branch never starts it.
+# test is one 5-round run. full also needs the word START typed in, only works from main, and only works once.
+# If a run crashes, use "Re-run failed jobs" on the same page. It uses the same seed and settings.
+# Results go to the branch results/longer-runs, in the folder results-600. The older results in results/ and results-new/ are never touched.
+name: Longer runs
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: test is one 5-round run, full is all 60 runs
+        type: choice
+        options: [test, full]
+        default: test
+      confirm:
+        description: Type START for the full 60 runs. Leave it empty for a test
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: longer-runs-${{ inputs.mode }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      runs: ${{ steps.plan.outputs.runs }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.24.0
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$MODE" = full ]; then
+            if [ "$CONFIRM" != START ]; then echo "::error::Type START to run all 60 runs."; exit 1; fi
+            if [ "$GITHUB_REF" != refs/heads/main ]; then echo "::error::The full set only runs from main."; exit 1; fi
+            # The full set may only be started once. Results that exist are never replaced by a second set.
+            found="$(git ls-remote --heads origin refs/heads/results/longer-runs)" || exit 1
+            if [ -n "$found" ]; then echo "::error::The branch results/longer-runs already exists, so the longer runs have already been done."; exit 1; fi
+          fi
+          runs="$(node longer-runs.js list "$MODE")"
+          echo "runs=$runs" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.24.0
+      - name: Train
+        env:
+          SEED: ${{ matrix.seed }}
+          LIMIT: ${{ matrix.limit }}
+          BAN: ${{ matrix.ban }}
+          ROUNDS: ${{ matrix.rounds }}
+          EXTRA: ${{ matrix.extra }}
+          MARK: ${{ matrix.mark }}
+        # Stops by itself after 5 hours and 15 minutes, well before GitHub's limit of 6 hours.
+        run: exec node run.js --seed "$SEED" --limit "$LIMIT" --ban "$BAN" --rounds "$ROUNDS" --extra "$EXTRA" --mark "$MARK" --hours 5.25 --out out/run.json
+      - name: Save what exists
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: out/
+          overwrite: true
+          retention-days: 90
+
+  combine:
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.24.0
+      - name: Collect the runs
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/artifacts
+      - name: Combine and push
+        id: combine
+        env:
+          MODE: ${{ inputs.mode }}
+          FROM: ${{ runner.temp }}/artifacts
+        run: |
+          branch=results/longer-runs
+          if [ "$MODE" != full ]; then branch=results/longer-runs-test; fi
+          # Use the scripts from the commit that was run, not older copies on the results branch.
+          cp experiment.js new-runs.js longer-runs.js "$RUNNER_TEMP/"
+          # Add to earlier entries when a failed run was repeated. Otherwise start from the commit that was run.
+          if git rev-parse -q --verify "origin/$branch" > /dev/null; then git switch -c out "origin/$branch"; else git switch -c out; fi
+          node "$RUNNER_TEMP/longer-runs.js" combine "$MODE" "$FROM"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results-600 RUNLOG.md
+          # Stop if anything else would change, or if an old log entry would lose a line.
+          if git diff --cached --name-only | grep -v -e '^results-600/' -e '^RUNLOG.md$'; then echo "::error::Something outside results-600 would change."; exit 1; fi
+          if [ "$(git diff --cached --numstat RUNLOG.md | cut -f2)" != 0 ]; then echo "::error::An old RUNLOG.md entry would change."; exit 1; fi
+          if [ "$MODE" = full ]; then git commit -m "Results of the longer runs"; else git commit -m "TEST of the longer-runs workflow, not part of the experiment"; fi
+          git push origin "HEAD:refs/heads/$branch"
+      - name: Turn red if any run is missing, failed or does not repeat the old one
+        if: always()
+        env:
+          WRONG: ${{ steps.combine.outputs.wrong }}
+        run: |
+          if [ "$WRONG" != 0 ]; then echo "::error::Problems found: ${WRONG:-the final step did not finish}. See results-600/problems.md on the results branch."; exit 1; fi

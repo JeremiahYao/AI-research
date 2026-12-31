@@ -75,3 +75,13 @@ I also wrote that the penalty is increased. That was wrong: it's the same as bef
 I changed my prediction because when civillians are put further from the defenses, they will be caught in the crossfire less often, resulting in less casualties
 
 Correction, written after the new runs started but before I saw any results: my reason above was about harm, which is prediction 3. I stopped saying the gap would shrink because the heftier penalty will likely cause the AI to evaluate that the penalty is not worth the trade-off for the protection
+
+Dec 31 2026
+You were 50% sure of prediction 1. What do you think now? The gap was 13.6 points, but fell to 8.4 with longer training. Do you think it would keep shrinking?
+I think it will keep shrinking with more training, 75% sure
+
+How would you explain prediction 3 honestly? It was right, but the interval almost touched zero, and it wasn't clear by round 300. What would you say to someone who only heard "it was right"?
+In the new runs, the limit harmed 4 less people per battle, but then 30 seeds can only give a range between 0.1 and 7.9 less people harmed. so the true effect might almost be nothing. Its like winning a bout by 1 point, although you won, but it dosent mean that the opponent is way weaker than you, and also with more training the range could even become "no difference"
+
+Why might AI 1's own defences harm more people with limit 8? They harmed 25.3 people a battle, against 15.9 with no limit. Think about where AI 1 puts its defences in each case.
+its because the defenses survive longer when put near the civillians and the attacker has a limit, so the denfenses survive longer to shoot at the troops more, causing more civillians to be caught in the crossfire, so more civillians get harmed

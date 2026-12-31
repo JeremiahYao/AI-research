@@ -216,3 +216,28 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 - That AI 2's bases in F stand in for G in the power analysis.
 - That the workflow only starts by hand, from `main`, once, after typing START, and that its results go to the branch `results/new-runs` and the folder `results-new/`.
 - That the protocol is fixed when the student merges it.
+
+## Week 2: results of the new runs
+
+**The student did**
+- Merged the protocol, then started the 210 runs on GitHub.
+
+**Claude suggested in a separate chat, and the student approved**
+- What `RESULTS-NEW.md` should contain, in what order, and which three charts to make.
+
+**Claude checked in a separate chat**
+- The results of the new runs. That chat is not in this repository, so what it checked is not recorded here.
+- Claude found the three weak spots there: prediction 3's interval, hiding still rising in B and C, and the F minus G gap shrinking. Claude checked all three again in this repository and they held.
+
+**Claude wrote**
+- `RESULTS-NEW.md`, `charts/new-runs.js` and its three charts, `checks/new-runs-check.py`, `.github/workflows/save-new-runs.yml`, and the new part of `README.md`.
+- `results-new/analysis.md` is the output of `analyse.js`, saved unchanged.
+
+**Claude found**
+- That in A, AI 1's best bases stop changing, and why. The same happens on some maps in B and C.
+- That prediction 3 would be unclear in 18 of 30 cases if one seed was left out.
+
+**Claude decided, for the student to confirm**
+- To describe prediction 3 as "clearly right, but only just". "Clearly right" is what the protocol's rule gives.
+- Which exploratory results to put under "Surprises".
+- To save the run files with a workflow that starts from the branch `keep/new-runs`, because this session could not download them from GitHub Actions.

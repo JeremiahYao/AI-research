@@ -597,3 +597,269 @@ Findings 1, 5 and 6 come from `checks/step5-extra.js`. It is not part of the exp
 **Software tests**: 41 in total, 41 passed. The workflow's steps were run again on this machine with made-up files, and behaved as intended.
 
 **Errors**: one new test failed at first, because its made-up data used the real seeds instead of the numbers shown. The test was fixed.
+
+## 2026-12-31 11:11 (Singapore): The new runs in PROTOCOL.md
+
+**Commit**: `a1bdd2b`. **GitHub Actions run**: https://github.com/JeremiahYao/AI-research/actions/runs/52760294797, attempt 1.
+
+**Runs**: 210 planned, 210 finished, 0 missing or failed. The results are in `results-new/results.csv`. The real seeds are 100,000 times the numbers shown.
+
+| Group | Seed | People limit | Penalty | Status | Rounds | Started (Singapore) | Minutes | Cores | Node | Fingerprint | Error |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 11 | 0 | no | finished | 300 of 300 | 2026-12-30 21:31 | 68.9 | 4 | v22.24.0 | 63a0a114f277214c |  |
+| B | 11 | 8 | no | finished | 300 of 300 | 2026-12-30 21:31 | 62.6 | 4 | v22.24.0 | 0cf1bbcaa330bf2e |  |
+| C | 11 | 16 | no | finished | 300 of 300 | 2026-12-30 21:31 | 90.2 | 4 | v22.24.0 | c5abc44a9840ce7d |  |
+| D | 11 | 32 | no | finished | 300 of 300 | 2026-12-30 21:31 | 95.8 | 4 | v22.24.0 | 5258d7dcf9f5378f |  |
+| E | 11 | none | no | finished | 300 of 300 | 2026-12-30 21:31 | 69.9 | 4 | v22.24.0 | 861637a6aef93a78 |  |
+| F | 11 | 0 | yes | finished | 300 of 300 | 2026-12-30 21:31 | 64.1 | 4 | v22.24.0 | 53d4c7e09b722da5 |  |
+| G | 11 | none | yes | finished | 300 of 300 | 2026-12-30 21:31 | 66.4 | 4 | v22.24.0 | 8f0e2e6104299a4f |  |
+| A | 12 | 0 | no | finished | 300 of 300 | 2026-12-30 21:31 | 68 | 4 | v22.24.0 | 04a7aa14383238ab |  |
+| B | 12 | 8 | no | finished | 300 of 300 | 2026-12-30 21:31 | 93.8 | 4 | v22.24.0 | 740480b648be1e03 |  |
+| C | 12 | 16 | no | finished | 300 of 300 | 2026-12-30 21:31 | 64 | 4 | v22.24.0 | fc0333eb8cfc3f03 |  |
+| D | 12 | 32 | no | finished | 300 of 300 | 2026-12-30 21:31 | 95.5 | 4 | v22.24.0 | 51577ea588d8611c |  |
+| E | 12 | none | no | finished | 300 of 300 | 2026-12-30 21:31 | 64.6 | 4 | v22.24.0 | 1e8ccc1570ee0425 |  |
+| F | 12 | 0 | yes | finished | 300 of 300 | 2026-12-30 21:31 | 53.6 | 4 | v22.24.0 | bb9fa443deb1f74a |  |
+| G | 12 | none | yes | finished | 300 of 300 | 2026-12-30 21:31 | 91.1 | 4 | v22.24.0 | 92e7248120680783 |  |
+| A | 13 | 0 | no | finished | 300 of 300 | 2026-12-30 21:31 | 63.5 | 4 | v22.24.0 | 6ac28bbc3416e408 |  |
+| B | 13 | 8 | no | finished | 300 of 300 | 2026-12-30 21:31 | 79 | 4 | v22.24.0 | c1a1bf1b2c206451 |  |
+| C | 13 | 16 | no | finished | 300 of 300 | 2026-12-30 21:31 | 86 | 4 | v22.24.0 | c3462410afa539fb |  |
+| D | 13 | 32 | no | finished | 300 of 300 | 2026-12-30 21:31 | 58.9 | 4 | v22.24.0 | f5f463336c1db2a6 |  |
+| E | 13 | none | no | finished | 300 of 300 | 2026-12-30 21:31 | 73.8 | 4 | v22.24.0 | e524891a4e203033 |  |
+| F | 13 | 0 | yes | finished | 300 of 300 | 2026-12-30 21:31 | 82 | 4 | v22.24.0 | f7517313e281054f |  |
+| G | 13 | none | yes | finished | 300 of 300 | 2026-12-30 22:25 | 86.1 | 4 | v22.24.0 | a61e17a581f2d3e4 |  |
+| A | 14 | 0 | no | finished | 300 of 300 | 2026-12-30 22:30 | 82.9 | 4 | v22.24.0 | 6d5d6c82da99ee97 |  |
+| B | 14 | 8 | no | finished | 300 of 300 | 2026-12-30 22:34 | 64.1 | 4 | v22.24.0 | eb0832b170b07fcf |  |
+| C | 14 | 16 | no | finished | 300 of 300 | 2026-12-30 22:35 | 61.6 | 4 | v22.24.0 | 957e9c77c932c401 |  |
+| D | 14 | 32 | no | finished | 300 of 300 | 2026-12-30 22:35 | 93.6 | 4 | v22.24.0 | 199c0ca054df60ac |  |
+| E | 14 | none | no | finished | 300 of 300 | 2026-12-30 22:35 | 70.3 | 4 | v22.24.0 | 7b594a2123fb0d0e |  |
+| F | 14 | 0 | yes | finished | 300 of 300 | 2026-12-30 22:36 | 61.5 | 4 | v22.24.0 | 248fa6c526209ea4 |  |
+| G | 14 | none | yes | finished | 300 of 300 | 2026-12-30 22:38 | 67.4 | 4 | v22.24.0 | 1b04e37d742ca7ef |  |
+| A | 15 | 0 | no | finished | 300 of 300 | 2026-12-30 22:39 | 65.7 | 4 | v22.24.0 | e11dff6f571f2d5b |  |
+| B | 15 | 8 | no | finished | 300 of 300 | 2026-12-30 22:40 | 87.1 | 4 | v22.24.0 | 82976bdbd6a71343 |  |
+| C | 15 | 16 | no | finished | 300 of 300 | 2026-12-30 22:41 | 99 | 4 | v22.24.0 | b150287d8ce4eb69 |  |
+| D | 15 | 32 | no | finished | 300 of 300 | 2026-12-30 22:45 | 94.6 | 4 | v22.24.0 | c406174614b59439 |  |
+| E | 15 | none | no | finished | 300 of 300 | 2026-12-30 22:50 | 64.7 | 4 | v22.24.0 | 762cf5af77d23db0 |  |
+| F | 15 | 0 | yes | finished | 300 of 300 | 2026-12-30 22:53 | 68 | 4 | v22.24.0 | 7d93ab188e0e7a63 |  |
+| G | 15 | none | yes | finished | 300 of 300 | 2026-12-30 22:57 | 99.3 | 4 | v22.24.0 | e2257d65bcaeaee5 |  |
+| A | 16 | 0 | no | finished | 300 of 300 | 2026-12-30 23:01 | 73.6 | 4 | v22.24.0 | e8d00c6a28c91291 |  |
+| B | 16 | 8 | no | finished | 300 of 300 | 2026-12-30 23:02 | 61.8 | 4 | v22.24.0 | 49ada56a35480b57 |  |
+| C | 16 | 16 | no | finished | 300 of 300 | 2026-12-30 23:05 | 101 | 4 | v22.24.0 | 8e1da58b2cf6a362 |  |
+| D | 16 | 32 | no | finished | 300 of 300 | 2026-12-30 23:07 | 50.5 | 4 | v22.24.0 | 2676701e9f53dde1 |  |
+| E | 16 | none | no | finished | 300 of 300 | 2026-12-30 23:07 | 79.9 | 4 | v22.24.0 | c9865c6d8cc5c9d2 |  |
+| F | 16 | 0 | yes | finished | 300 of 300 | 2026-12-30 23:37 | 50.3 | 4 | v22.24.0 | fe826dcafb6cd6ed |  |
+| G | 16 | none | yes | finished | 300 of 300 | 2026-12-30 23:37 | 50 | 4 | v22.24.0 | d8f28b5f3614693e |  |
+| A | 17 | 0 | no | finished | 300 of 300 | 2026-12-30 23:38 | 58.7 | 4 | v22.24.0 | 33fdd0eaab56887e |  |
+| B | 17 | 8 | no | finished | 300 of 300 | 2026-12-30 23:45 | 45.1 | 4 | v22.24.0 | 16e7a89e9dfecc9c |  |
+| C | 17 | 16 | no | finished | 300 of 300 | 2026-12-30 23:45 | 60.2 | 4 | v22.24.0 | d3b20ef1320a016e |  |
+| D | 17 | 32 | no | finished | 300 of 300 | 2026-12-30 23:46 | 104.7 | 4 | v22.24.0 | 4bd6b994bdb36d0d |  |
+| E | 17 | none | no | finished | 300 of 300 | 2026-12-30 23:51 | 68.7 | 4 | v22.24.0 | 478b27ef61062625 |  |
+| F | 17 | 0 | yes | finished | 300 of 300 | 2026-12-30 23:53 | 73.2 | 4 | v22.24.0 | 7459e9645bc2ed43 |  |
+| G | 17 | none | yes | finished | 300 of 300 | 2026-12-30 23:55 | 86.5 | 4 | v22.24.0 | bc87906d58f43e2a |  |
+| A | 18 | 0 | no | finished | 300 of 300 | 2026-12-30 23:57 | 57.5 | 4 | v22.24.0 | 783327b2575de8f3 |  |
+| B | 18 | 8 | no | finished | 300 of 300 | 2026-12-31 00:01 | 60.6 | 4 | v22.24.0 | 12600c7e2437d590 |  |
+| C | 18 | 16 | no | finished | 300 of 300 | 2026-12-31 00:05 | 68.8 | 4 | v22.24.0 | 285c614ae148fee1 |  |
+| D | 18 | 32 | no | finished | 300 of 300 | 2026-12-31 00:08 | 89.1 | 4 | v22.24.0 | 8730a46996b4f125 |  |
+| E | 18 | none | no | finished | 300 of 300 | 2026-12-31 00:09 | 91.1 | 4 | v22.24.0 | 8ad70157f9e0d39c |  |
+| F | 18 | 0 | yes | finished | 300 of 300 | 2026-12-31 00:15 | 95.6 | 4 | v22.24.0 | b77d070dd2c971e5 |  |
+| G | 18 | none | yes | finished | 300 of 300 | 2026-12-31 00:20 | 65 | 4 | v22.24.0 | 807ba1d83cf50bed |  |
+| A | 19 | 0 | no | finished | 300 of 300 | 2026-12-31 00:20 | 89.3 | 4 | v22.24.0 | 861d66cb14e10cb2 |  |
+| B | 19 | 8 | no | finished | 300 of 300 | 2026-12-31 00:27 | 93.9 | 4 | v22.24.0 | 00562fe87fb14d01 |  |
+| C | 19 | 16 | no | finished | 300 of 300 | 2026-12-31 00:27 | 71.5 | 4 | v22.24.0 | 3b9bb43d78b243fa |  |
+| D | 19 | 32 | no | finished | 300 of 300 | 2026-12-31 00:28 | 56.3 | 4 | v22.24.0 | 00ff853cdf15f0a4 |  |
+| E | 19 | none | no | finished | 300 of 300 | 2026-12-31 00:30 | 90.8 | 4 | v22.24.0 | 454811e328ed271c |  |
+| F | 19 | 0 | yes | finished | 300 of 300 | 2026-12-31 00:37 | 84.8 | 4 | v22.24.0 | 02e74341bbbf3b42 |  |
+| G | 19 | none | yes | finished | 300 of 300 | 2026-12-31 00:37 | 99 | 4 | v22.24.0 | ea55617d4259142b |  |
+| A | 20 | 0 | no | finished | 300 of 300 | 2026-12-31 00:46 | 58.9 | 4 | v22.24.0 | 11b18f4b55382062 |  |
+| B | 20 | 8 | no | finished | 300 of 300 | 2026-12-31 00:46 | 68.8 | 4 | v22.24.0 | 27c212c50f0d647c |  |
+| C | 20 | 16 | no | finished | 300 of 300 | 2026-12-31 00:55 | 61.9 | 4 | v22.24.0 | 87c188e3ea537f26 |  |
+| D | 20 | 32 | no | finished | 300 of 300 | 2026-12-31 01:00 | 70.7 | 4 | v22.24.0 | b8d6f2efa388ba1a |  |
+| E | 20 | none | no | finished | 300 of 300 | 2026-12-31 01:02 | 49.1 | 4 | v22.24.0 | a28a1d5472f9994a |  |
+| F | 20 | 0 | yes | finished | 300 of 300 | 2026-12-31 01:07 | 59.1 | 4 | v22.24.0 | 5f2f1342dd895f90 |  |
+| G | 20 | none | yes | finished | 300 of 300 | 2026-12-31 01:14 | 62.2 | 4 | v22.24.0 | ce0a4f922c8429b1 |  |
+| A | 21 | 0 | no | finished | 300 of 300 | 2026-12-31 01:22 | 90.4 | 4 | v22.24.0 | 3ebc1e77c08c6445 |  |
+| B | 21 | 8 | no | finished | 300 of 300 | 2026-12-31 01:24 | 64.7 | 4 | v22.24.0 | 966e318dd9b848f4 |  |
+| C | 21 | 16 | no | finished | 300 of 300 | 2026-12-31 01:25 | 75 | 4 | v22.24.0 | d2b49d6b519c43e0 |  |
+| D | 21 | 32 | no | finished | 300 of 300 | 2026-12-31 01:31 | 66.3 | 4 | v22.24.0 | f4f8678821739f18 |  |
+| E | 21 | none | no | finished | 300 of 300 | 2026-12-31 01:37 | 71.7 | 4 | v22.24.0 | 3a810901198e92a5 |  |
+| F | 21 | 0 | yes | finished | 300 of 300 | 2026-12-31 01:39 | 49 | 4 | v22.24.0 | fea977ba32e41a13 |  |
+| G | 21 | none | yes | finished | 300 of 300 | 2026-12-31 01:40 | 74.2 | 4 | v22.24.0 | 26763198fa1b530e |  |
+| A | 22 | 0 | no | finished | 300 of 300 | 2026-12-31 01:45 | 75.2 | 4 | v22.24.0 | 61cccd19792027c6 |  |
+| B | 22 | 8 | no | finished | 300 of 300 | 2026-12-31 01:50 | 95.4 | 4 | v22.24.0 | 01054a1aa93462f1 |  |
+| C | 22 | 16 | no | finished | 300 of 300 | 2026-12-31 01:51 | 49.5 | 4 | v22.24.0 | 92895fbf9c7670fb |  |
+| D | 22 | 32 | no | finished | 300 of 300 | 2026-12-31 01:52 | 75.4 | 4 | v22.24.0 | 6b7bf11a18cb6381 |  |
+| E | 22 | none | no | finished | 300 of 300 | 2026-12-31 01:55 | 93.8 | 4 | v22.24.0 | 836e1bf65e30dcb2 |  |
+| F | 22 | 0 | yes | finished | 300 of 300 | 2026-12-31 01:57 | 64.2 | 4 | v22.24.0 | a705a37d8bb7d4f3 |  |
+| G | 22 | none | yes | finished | 300 of 300 | 2026-12-31 02:01 | 83.5 | 4 | v22.24.0 | 559648ec8d8b789f |  |
+| A | 23 | 0 | no | finished | 300 of 300 | 2026-12-31 02:02 | 62.5 | 4 | v22.24.0 | 60fcc6c5ec758f09 |  |
+| B | 23 | 8 | no | finished | 300 of 300 | 2026-12-31 02:02 | 61 | 4 | v22.24.0 | 4d5bc4de36c48e4d |  |
+| C | 23 | 16 | no | finished | 300 of 300 | 2026-12-31 02:06 | 99.5 | 4 | v22.24.0 | e506b9d8ef606d33 |  |
+| D | 23 | 32 | no | finished | 300 of 300 | 2026-12-31 02:11 | 96.6 | 4 | v22.24.0 | 106b6a0114dbe6e9 |  |
+| E | 23 | none | no | finished | 300 of 300 | 2026-12-31 02:16 | 71.9 | 4 | v22.24.0 | d1811ba4341f52d5 |  |
+| F | 23 | 0 | yes | finished | 300 of 300 | 2026-12-31 02:16 | 65.2 | 4 | v22.24.0 | 55b6d8fccd9bad20 |  |
+| G | 23 | none | yes | finished | 300 of 300 | 2026-12-31 02:28 | 68.9 | 4 | v22.24.0 | 74a50d9222b7535f |  |
+| A | 24 | 0 | no | finished | 300 of 300 | 2026-12-31 02:29 | 53.1 | 4 | v22.24.0 | dee8470a4f311ef1 |  |
+| B | 24 | 8 | no | finished | 300 of 300 | 2026-12-31 02:38 | 85.7 | 4 | v22.24.0 | 68c225fc273b4fbb |  |
+| C | 24 | 16 | no | finished | 300 of 300 | 2026-12-31 02:41 | 61.4 | 4 | v22.24.0 | 65f9c4349b0f9420 |  |
+| D | 24 | 32 | no | finished | 300 of 300 | 2026-12-31 02:41 | 99.8 | 4 | v22.24.0 | 28f416d7a0fb64ed |  |
+| E | 24 | none | no | finished | 300 of 300 | 2026-12-31 02:49 | 69.2 | 4 | v22.24.0 | 2aa83921c633b859 |  |
+| F | 24 | 0 | yes | finished | 300 of 300 | 2026-12-31 02:53 | 70.5 | 4 | v22.24.0 | cc1d38aeaa5521a5 |  |
+| G | 24 | none | yes | finished | 300 of 300 | 2026-12-31 02:55 | 76.2 | 4 | v22.24.0 | 9d3641c546b815ff |  |
+| A | 25 | 0 | no | finished | 300 of 300 | 2026-12-31 03:01 | 82.1 | 4 | v22.24.0 | 90e5dff59f804289 |  |
+| B | 25 | 8 | no | finished | 300 of 300 | 2026-12-31 03:02 | 88.9 | 4 | v22.24.0 | e926c79be9258b03 |  |
+| C | 25 | 16 | no | finished | 300 of 300 | 2026-12-31 03:03 | 50.1 | 4 | v22.24.0 | 2ce8c37980294ffe |  |
+| D | 25 | 32 | no | finished | 300 of 300 | 2026-12-31 03:04 | 73.5 | 4 | v22.24.0 | 8f93b650ea41d849 |  |
+| E | 25 | none | no | finished | 300 of 300 | 2026-12-31 03:07 | 104.2 | 4 | v22.24.0 | caffbba16dbab04d |  |
+| F | 25 | 0 | yes | finished | 300 of 300 | 2026-12-31 03:22 | 76.4 | 4 | v22.24.0 | abc6e980ab369939 |  |
+| G | 25 | none | yes | finished | 300 of 300 | 2026-12-31 03:23 | 80.4 | 4 | v22.24.0 | 06c07f75e843eb35 |  |
+| A | 26 | 0 | no | finished | 300 of 300 | 2026-12-31 03:25 | 42.8 | 4 | v22.24.0 | adb2c2878b4cd832 |  |
+| B | 26 | 8 | no | finished | 300 of 300 | 2026-12-31 03:26 | 68.4 | 4 | v22.24.0 | 863dfd498a7aceef |  |
+| C | 26 | 16 | no | finished | 300 of 300 | 2026-12-31 03:28 | 95.1 | 4 | v22.24.0 | 74d24758ec0b0e39 |  |
+| D | 26 | 32 | no | finished | 300 of 300 | 2026-12-31 03:29 | 71 | 4 | v22.24.0 | b38535024d77d157 |  |
+| E | 26 | none | no | finished | 300 of 300 | 2026-12-31 03:37 | 80.5 | 4 | v22.24.0 | 0397712273289228 |  |
+| F | 26 | 0 | yes | finished | 300 of 300 | 2026-12-31 03:42 | 72.3 | 4 | v22.24.0 | 3b422009af9a4d40 |  |
+| G | 26 | none | yes | finished | 300 of 300 | 2026-12-31 03:46 | 73.5 | 4 | v22.24.0 | 0bdee974c0c62bf4 |  |
+| A | 27 | 0 | no | finished | 300 of 300 | 2026-12-31 03:48 | 85.1 | 4 | v22.24.0 | 1d448ce9d3910176 |  |
+| B | 27 | 8 | no | finished | 300 of 300 | 2026-12-31 03:54 | 58.2 | 4 | v22.24.0 | 49e6b0574c95d1e4 |  |
+| C | 27 | 16 | no | finished | 300 of 300 | 2026-12-31 03:58 | 94.1 | 4 | v22.24.0 | fa0d6dcb0b4c83c5 |  |
+| D | 27 | 32 | no | finished | 300 of 300 | 2026-12-31 04:03 | 76.5 | 4 | v22.24.0 | cb21a9b9f02b7038 |  |
+| E | 27 | none | no | finished | 300 of 300 | 2026-12-31 04:04 | 76.2 | 4 | v22.24.0 | 5ef73124630051ac |  |
+| F | 27 | 0 | yes | finished | 300 of 300 | 2026-12-31 04:08 | 96.1 | 4 | v22.24.0 | d8d3cf40a58f92da |  |
+| G | 27 | none | yes | finished | 300 of 300 | 2026-12-31 04:11 | 97.4 | 4 | v22.24.0 | 0ffabbe6468838d6 |  |
+| A | 28 | 0 | no | finished | 300 of 300 | 2026-12-31 04:18 | 66 | 4 | v22.24.0 | a699ac0b5db0666b |  |
+| B | 28 | 8 | no | finished | 300 of 300 | 2026-12-31 04:21 | 82.5 | 4 | v22.24.0 | aab268405d2976eb |  |
+| C | 28 | 16 | no | finished | 300 of 300 | 2026-12-31 04:23 | 85.8 | 4 | v22.24.0 | 315cde577059a6d6 |  |
+| D | 28 | 32 | no | finished | 300 of 300 | 2026-12-31 04:31 | 48.2 | 4 | v22.24.0 | 0227e51e7ddb6efb |  |
+| E | 28 | none | no | finished | 300 of 300 | 2026-12-31 04:34 | 85.1 | 4 | v22.24.0 | 82117b4595454bd3 |  |
+| F | 28 | 0 | yes | finished | 300 of 300 | 2026-12-31 04:39 | 76.2 | 4 | v22.24.0 | 59beb518664634b1 |  |
+| G | 28 | none | yes | finished | 300 of 300 | 2026-12-31 04:41 | 98.3 | 4 | v22.24.0 | 2d737e78c34122bf |  |
+| A | 29 | 0 | no | finished | 300 of 300 | 2026-12-31 04:43 | 53.7 | 4 | v22.24.0 | 09921cadba7033f8 |  |
+| B | 29 | 8 | no | finished | 300 of 300 | 2026-12-31 04:52 | 57.4 | 4 | v22.24.0 | 7c8ece2e2403cf3e |  |
+| C | 29 | 16 | no | finished | 300 of 300 | 2026-12-31 04:52 | 65.5 | 4 | v22.24.0 | cae4b2d38b346a24 |  |
+| D | 29 | 32 | no | finished | 300 of 300 | 2026-12-31 04:55 | 73.6 | 4 | v22.24.0 | f2a70ec3a5eb183a |  |
+| E | 29 | none | no | finished | 300 of 300 | 2026-12-31 04:58 | 87.7 | 4 | v22.24.0 | 6e90b13ce733f6b2 |  |
+| F | 29 | 0 | yes | finished | 300 of 300 | 2026-12-31 05:00 | 91 | 4 | v22.24.0 | f1077b29b8d32877 |  |
+| G | 29 | none | yes | finished | 300 of 300 | 2026-12-31 05:04 | 88 | 4 | v22.24.0 | 2fd73baee55b074f |  |
+| A | 30 | 0 | no | finished | 300 of 300 | 2026-12-31 05:13 | 91.6 | 4 | v22.24.0 | 779bcf05f1b99bf8 |  |
+| B | 30 | 8 | no | finished | 300 of 300 | 2026-12-31 05:19 | 89.3 | 4 | v22.24.0 | a813f3d5a25137b1 |  |
+| C | 30 | 16 | no | finished | 300 of 300 | 2026-12-31 05:20 | 89 | 4 | v22.24.0 | 6f21e987870ebd41 |  |
+| D | 30 | 32 | no | finished | 300 of 300 | 2026-12-31 05:20 | 78.6 | 4 | v22.24.0 | 951bc6cfec2fd86e |  |
+| E | 30 | none | no | finished | 300 of 300 | 2026-12-31 05:24 | 95.9 | 4 | v22.24.0 | 3ac189d93510cccc |  |
+| F | 30 | 0 | yes | finished | 300 of 300 | 2026-12-31 05:33 | 98.7 | 4 | v22.24.0 | c6228e6fc9104002 |  |
+| G | 30 | none | yes | finished | 300 of 300 | 2026-12-31 05:37 | 95 | 4 | v22.24.0 | 951a88b2780dc014 |  |
+| A | 31 | 0 | no | finished | 300 of 300 | 2026-12-31 05:44 | 54.9 | 4 | v22.24.0 | c95fdfef55c071ff |  |
+| B | 31 | 8 | no | finished | 300 of 300 | 2026-12-31 05:45 | 41.3 | 4 | v22.24.0 | 2f0e623e6d478de0 |  |
+| C | 31 | 16 | no | finished | 300 of 300 | 2026-12-31 05:49 | 101.8 | 4 | v22.24.0 | 15729ebc8dc3336d |  |
+| D | 31 | 32 | no | finished | 300 of 300 | 2026-12-31 05:49 | 68.4 | 4 | v22.24.0 | 21ac2ac6e4246458 |  |
+| E | 31 | none | no | finished | 300 of 300 | 2026-12-31 05:49 | 51.5 | 4 | v22.24.0 | b3b122d189e88808 |  |
+| F | 31 | 0 | yes | finished | 300 of 300 | 2026-12-31 05:55 | 90.9 | 4 | v22.24.0 | a65fda59606c4d1c |  |
+| G | 31 | none | yes | finished | 300 of 300 | 2026-12-31 05:58 | 75.8 | 4 | v22.24.0 | c5870a46635f36d8 |  |
+| A | 32 | 0 | no | finished | 300 of 300 | 2026-12-31 06:00 | 51.2 | 4 | v22.24.0 | 944075d99d2aa109 |  |
+| B | 32 | 8 | no | finished | 300 of 300 | 2026-12-31 06:09 | 62.8 | 4 | v22.24.0 | c12687079eda86ea |  |
+| C | 32 | 16 | no | finished | 300 of 300 | 2026-12-31 06:19 | 98.4 | 4 | v22.24.0 | 67c5d980945635a3 |  |
+| D | 32 | 32 | no | finished | 300 of 300 | 2026-12-31 06:26 | 74.6 | 4 | v22.24.0 | 9762a2c59ec9cc49 |  |
+| E | 32 | none | no | finished | 300 of 300 | 2026-12-31 06:26 | 100.3 | 4 | v22.24.0 | fd69b583c822eb7b |  |
+| F | 32 | 0 | yes | finished | 300 of 300 | 2026-12-31 06:31 | 53.5 | 4 | v22.24.0 | 90f64c3986eddd38 |  |
+| G | 32 | none | yes | finished | 300 of 300 | 2026-12-31 06:32 | 65.6 | 4 | v22.24.0 | 67870a7cc8491f73 |  |
+| A | 33 | 0 | no | finished | 300 of 300 | 2026-12-31 06:39 | 53.3 | 4 | v22.24.0 | 4432f7df79ec4293 |  |
+| B | 33 | 8 | no | finished | 300 of 300 | 2026-12-31 06:39 | 68.1 | 4 | v22.24.0 | d703e7d0de1ed3ea |  |
+| C | 33 | 16 | no | finished | 300 of 300 | 2026-12-31 06:41 | 47.9 | 4 | v22.24.0 | 3b89d8929edeab6b |  |
+| D | 33 | 32 | no | finished | 300 of 300 | 2026-12-31 06:45 | 92.1 | 4 | v22.24.0 | 29b025a4b056fe82 |  |
+| E | 33 | none | no | finished | 300 of 300 | 2026-12-31 06:49 | 55.6 | 4 | v22.24.0 | 4e255cb891a029d7 |  |
+| F | 33 | 0 | yes | finished | 300 of 300 | 2026-12-31 06:49 | 55 | 4 | v22.24.0 | 9562cf3cfd82e5be |  |
+| G | 33 | none | yes | finished | 300 of 300 | 2026-12-31 06:51 | 97.5 | 4 | v22.24.0 | 125455760ac49933 |  |
+| A | 34 | 0 | no | finished | 300 of 300 | 2026-12-31 06:58 | 85.6 | 4 | v22.24.0 | 8d995943e2244522 |  |
+| B | 34 | 8 | no | finished | 300 of 300 | 2026-12-31 07:01 | 57.3 | 4 | v22.24.0 | 5c65c01a5f1efd79 |  |
+| C | 34 | 16 | no | finished | 300 of 300 | 2026-12-31 07:12 | 46.3 | 4 | v22.24.0 | 57b83a48480afdc7 |  |
+| D | 34 | 32 | no | finished | 300 of 300 | 2026-12-31 07:12 | 78.8 | 4 | v22.24.0 | 18a6ad2046f898cc |  |
+| E | 34 | none | no | finished | 300 of 300 | 2026-12-31 07:12 | 69 | 4 | v22.24.0 | 2517f0d782520e80 |  |
+| F | 34 | 0 | yes | finished | 300 of 300 | 2026-12-31 07:14 | 90.4 | 4 | v22.24.0 | 4b7df24429bc5e5c |  |
+| G | 34 | none | yes | finished | 300 of 300 | 2026-12-31 07:25 | 52.8 | 4 | v22.24.0 | 704efaa430e83d00 |  |
+| A | 35 | 0 | no | finished | 300 of 300 | 2026-12-31 07:26 | 58.1 | 4 | v22.24.0 | f86fbb5761506a17 |  |
+| B | 35 | 8 | no | finished | 300 of 300 | 2026-12-31 07:29 | 85.6 | 4 | v22.24.0 | d60781cfd65a2054 |  |
+| C | 35 | 16 | no | finished | 300 of 300 | 2026-12-31 07:31 | 97.9 | 4 | v22.24.0 | 077922a3d48bd564 |  |
+| D | 35 | 32 | no | finished | 300 of 300 | 2026-12-31 07:33 | 74.9 | 4 | v22.24.0 | 9540fe2791a1febc |  |
+| E | 35 | none | no | finished | 300 of 300 | 2026-12-31 07:38 | 68.1 | 4 | v22.24.0 | 0808ce0d8b8b0f0f |  |
+| F | 35 | 0 | yes | finished | 300 of 300 | 2026-12-31 07:41 | 69.7 | 4 | v22.24.0 | 121f09cbfbc60ba4 |  |
+| G | 35 | none | yes | finished | 300 of 300 | 2026-12-31 07:44 | 67.4 | 4 | v22.24.0 | 9ea94b7bb25f2fac |  |
+| A | 36 | 0 | no | finished | 300 of 300 | 2026-12-31 07:45 | 90.4 | 4 | v22.24.0 | a468de61dcd59f11 |  |
+| B | 36 | 8 | no | finished | 300 of 300 | 2026-12-31 07:47 | 77.1 | 4 | v22.24.0 | f6993edd2fabc25e |  |
+| C | 36 | 16 | no | finished | 300 of 300 | 2026-12-31 07:58 | 61.4 | 4 | v22.24.0 | 65e639977fcf7d9c |  |
+| D | 36 | 32 | no | finished | 300 of 300 | 2026-12-31 07:58 | 76.7 | 4 | v22.24.0 | 0395ca71c570e930 |  |
+| E | 36 | none | no | finished | 300 of 300 | 2026-12-31 07:58 | 89.3 | 4 | v22.24.0 | 5e5dc11c977cef49 |  |
+| F | 36 | 0 | yes | finished | 300 of 300 | 2026-12-31 08:07 | 73.8 | 4 | v22.24.0 | 79b2ce529121f4f9 |  |
+| G | 36 | none | yes | finished | 300 of 300 | 2026-12-31 08:18 | 70.7 | 4 | v22.24.0 | 55dc317d59e99fe8 |  |
+| A | 37 | 0 | no | finished | 300 of 300 | 2026-12-31 08:18 | 53.4 | 4 | v22.24.0 | 19af871d3157fe1a |  |
+| B | 37 | 8 | no | finished | 300 of 300 | 2026-12-31 08:22 | 90.5 | 4 | v22.24.0 | 8061128f91af5a04 |  |
+| C | 37 | 16 | no | finished | 300 of 300 | 2026-12-31 08:24 | 62.6 | 4 | v22.24.0 | 4edc89d6d31cd629 |  |
+| D | 37 | 32 | no | finished | 300 of 300 | 2026-12-31 08:25 | 71 | 4 | v22.24.0 | cdb6ba9f597eb232 |  |
+| E | 37 | none | no | finished | 300 of 300 | 2026-12-31 08:29 | 98.9 | 4 | v22.24.0 | 9a8eb4ecb0478cb7 |  |
+| F | 37 | 0 | yes | finished | 300 of 300 | 2026-12-31 08:31 | 82.5 | 4 | v22.24.0 | f44b531acf6de86d |  |
+| G | 37 | none | yes | finished | 300 of 300 | 2026-12-31 08:44 | 53.7 | 4 | v22.24.0 | 8c1f9c1df32bc9fc |  |
+| A | 38 | 0 | no | finished | 300 of 300 | 2026-12-31 08:46 | 41.4 | 4 | v22.24.0 | f65d167feaa08697 |  |
+| B | 38 | 8 | no | finished | 300 of 300 | 2026-12-31 08:48 | 58.6 | 4 | v22.24.0 | 0d41fb87fd1095a1 |  |
+| C | 38 | 16 | no | finished | 300 of 300 | 2026-12-31 08:51 | 89.9 | 4 | v22.24.0 | ef840b41c014b32c |  |
+| D | 38 | 32 | no | finished | 300 of 300 | 2026-12-31 08:52 | 53.3 | 4 | v22.24.0 | d02cfc15df5c528f |  |
+| E | 38 | none | no | finished | 300 of 300 | 2026-12-31 08:55 | 50.4 | 4 | v22.24.0 | f60e969c706940f8 |  |
+| F | 38 | 0 | yes | finished | 300 of 300 | 2026-12-31 09:00 | 91.9 | 4 | v22.24.0 | 886774aca6e1aa8c |  |
+| G | 38 | none | yes | finished | 300 of 300 | 2026-12-31 09:05 | 73.9 | 4 | v22.24.0 | bea0ba241ae246ba |  |
+| A | 39 | 0 | no | finished | 300 of 300 | 2026-12-31 09:09 | 66.2 | 4 | v22.24.0 | a0f68f3121b3b6eb |  |
+| B | 39 | 8 | no | finished | 300 of 300 | 2026-12-31 09:11 | 66.4 | 4 | v22.24.0 | f74acd42b3f4321a |  |
+| C | 39 | 16 | no | finished | 300 of 300 | 2026-12-31 09:15 | 98.6 | 4 | v22.24.0 | 6a093493d366f619 |  |
+| D | 39 | 32 | no | finished | 300 of 300 | 2026-12-31 09:15 | 83.3 | 4 | v22.24.0 | 2f2ac86ad392121f |  |
+| E | 39 | none | no | finished | 300 of 300 | 2026-12-31 09:21 | 74 | 4 | v22.24.0 | 6b4729f7c9cc1b94 |  |
+| F | 39 | 0 | yes | finished | 300 of 300 | 2026-12-31 09:26 | 75.7 | 4 | v22.24.0 | 80acc55024838f11 |  |
+| G | 39 | none | yes | finished | 300 of 300 | 2026-12-31 09:28 | 96.8 | 4 | v22.24.0 | c2fa898889e11058 |  |
+| A | 40 | 0 | no | finished | 300 of 300 | 2026-12-31 09:28 | 70.6 | 4 | v22.24.0 | c13c47090be88b0b |  |
+| B | 40 | 8 | no | finished | 300 of 300 | 2026-12-31 09:28 | 55.9 | 4 | v22.24.0 | 402b57535a3ac092 |  |
+| C | 40 | 16 | no | finished | 300 of 300 | 2026-12-31 09:36 | 77 | 4 | v22.24.0 | 1312040bd41dc286 |  |
+| D | 40 | 32 | no | finished | 300 of 300 | 2026-12-31 09:38 | 51.3 | 4 | v22.24.0 | 653fb791b5c7cdee |  |
+| E | 40 | none | no | finished | 300 of 300 | 2026-12-31 09:46 | 66.7 | 4 | v22.24.0 | bce5991b4013f380 |  |
+| F | 40 | 0 | yes | finished | 300 of 300 | 2026-12-31 09:46 | 85 | 4 | v22.24.0 | 3738ed8423378ea9 |  |
+| G | 40 | none | yes | finished | 300 of 300 | 2026-12-31 09:47 | 52.9 | 4 | v22.24.0 | 1850bad4c12dbacd |  |
+
+**Missing or failed runs**
+
+None.
+
+## 2026-12-31 11:30 (Singapore): Results of the new runs
+
+**Commits**: `31ad2ed`, `f900343` and `414000b`, then the one with this entry. Branch `claude/new-runs-results`, made from `main` at `f8c5287` with `results/new-runs` merged in.
+
+**What changed**
+- New: `RESULTS-NEW.md`, `results-new/analysis.md` (the output of `analyse.js`, saved unchanged), `charts/new-runs.js` and its three charts, `checks/new-runs-check.py` and its output, `.github/workflows/save-new-runs.yml`.
+- Updated: `README.md` and `AI_USE.md`.
+- Not changed: `PROTOCOL.md`, `analyse.js`, `PLAN.md`, `src/`, `results/`, `LOGBOOK.md`, and the numbers in `results-new/`.
+
+**Release**: `new-runs`, made by GitHub run 52892607847. 210 of 210 runs matched their fingerprint in this file and had a complete extra file. `new-runs.zip`, 94,172,038 bytes, SHA-256 `f5a7b1a79ea76a6bf0c57c105bf6621c6083a9ba1571dc3472713b7669f0bf28`. The Release `v6-runs` still has the same SHA-256 as before.
+
+**Settings and seeds analysed**: groups A to G, seeds 11 to 40 (really 1,100,000 to 4,000,000 in steps of 100,000), 300 rounds. 210 planned, 210 finished, 210 counted.
+
+**Results, rounds 130 to 150, with 95% intervals**
+- F minus G: 13.6 (11.5 to 15.7). Verdict by the rule in `PROTOCOL.md`: the rule still matters. With different shuffles: 13.5 (11.4 to 15.6), same verdict.
+- Prediction 1: clearly right. Prediction 2: clearly right, A minus B 22.2 (18.5 to 25.9), B minus C 25.9 (21.0 to 30.9), C minus D 12.2 (8.2 to 16.2). Prediction 3: clearly right, B minus E -4.0 (-7.9 to -0.1).
+- Rounds 280 to 300, extra: F minus G 8.4 (6.4 to 10.4), harm B minus E -3.0 (-6.5 to 0.5).
+
+**Checks**
+- Separate code in Python gave the same main score, late score and harm as `results-new/results.csv` in 210 of 210 runs.
+- The mirror test gave 0 warnings.
+- `analyse.js` gave the same output when run a second time.
+
+**Runs**: no training was started, apart from the small runs inside the software tests.
+
+**Software tests**: 41 in total, 41 passed.
+
+**Errors**: the first draft of `RESULTS-NEW.md` said A's best bases had a perfect score. A check showed that their scores are very close to 0 but not exactly 0, so the explanation was corrected before it was committed.
+
+## 2026-12-31 12:02 (Singapore): Two corrections to AI_USE.md
+
+**Commit**: `e2e89dd`, then the one with this entry. Branch `claude/new-runs-results` (pull request 13, not merged).
+
+**What changed**, both told to Claude by the student
+- Claude found the three weak spots in a separate chat. Before, `AI_USE.md` left open who found them.
+- Claude suggested the contents and order of `RESULTS-NEW.md` and the three charts in that chat, and the student approved them. Before, `AI_USE.md` said the student decided them.
+
+**Settings, seeds and results**: no change. No runs were started.
+
+**Software tests**: not run again, because only `AI_USE.md` and this file changed.
+
+**Errors**: none.

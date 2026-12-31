@@ -916,3 +916,17 @@ None.
 **Software tests**: 49 in total, 49 passed. 8 of them are new.
 
 **Errors**: none.
+
+## 2026-12-31 16:27 (Singapore): TEST of the longer-runs workflow, not part of the experiment
+
+**Commit**: `72262b4`. **GitHub Actions run**: https://github.com/JeremiahYao/AI-research/actions/runs/52931107491, attempt 1.
+
+**Runs**: 1 planned, 1 finished, 0 missing or failed. The first 5 rounds are the same as before in 1 of 1. The results are in `results-600/results.csv`.
+
+| Group | Seed | People limit | Penalty | Status | Rounds | First 5 same | Started (Singapore) | Minutes | Cores | Node | Fingerprint | Error |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TEST | 999 | 0 | no | finished | 5 of 5 | yes | 2026-12-31 16:26 | 0.9 | 4 | v22.24.0 | da4ef08e885307a2 |  |
+
+**Problems**
+
+None.

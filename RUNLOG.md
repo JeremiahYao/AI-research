@@ -889,3 +889,30 @@ None.
 **Software tests**: 41 in total, 41 passed.
 
 **Errors**: two early versions of the script stopped with an error and gave no results. In one, a note had the same name as something the battle code uses. The notes are now kept outside the battle.
+
+## 2026-12-31 16:05 (Singapore): Preparation of the longer runs
+
+**Commit**: `8a25d82`, then the one with this entry. Branch `claude/longer-runs`, made from `main` at `185ea12`.
+
+**What changed**
+- New: `PROTOCOL-600.md`, `longer-runs.js`, `analyse-600.js`, `.github/workflows/longer-runs.yml`, `test/longer-runs.test.js`, `checks/power-600.js` and its output, `checks/rehearsal-600-output.md`.
+- `run.js`: a new option, `--mark 300`, notes the fingerprint after round 300 in the run's record. Without it, nothing is different.
+- `AI_USE.md`: a new section.
+- Not changed: `PROTOCOL.md`, `PLAN.md`, `analyse.js`, `src/`, `results/`, `results-new/`, `LOGBOOK.md`.
+
+**Settings planned**: groups F (limit 0, penalty) and G (no limit, penalty), 600 rounds, 60 runs. Extra data at rounds 280 to 300, 430 to 450 and 580 to 600, every 5.
+
+**Seeds planned**: 11 to 40 (really 1,100,000 to 4,000,000 in steps of 100,000). Over 600 rounds, no two of these, the original seeds and the test seed share random changes in the networks' training.
+
+**Results**
+- Rehearsal of `analyse-600.js` on the old 300-round runs: F minus G 13.6 (11.5 to 15.7) at rounds 130 to 150 and 8.4 (6.4 to 10.4) at rounds 280 to 300. Change -5.2 (-7.7 to -2.7).
+- Expected precision with 30 seeds: plus or minus 2.5 for the change, 2.9 for the careful version.
+- Expected time, from the round-by-round logs of the 60 old F and G jobs: 153 minutes for each run, 200 at most. The limit is 315 minutes. All 60 runs, 20 at a time, should take about 9.5 hours.
+
+**Runs**: no real run was started. TEST run on this machine, not part of the experiment: seed 999, limit 0, ban 0, 5 rounds, Node v22.24.0, 4 cores, fingerprint `da4ef08e885307a2`, the same as before.
+
+**Workflow check**: its steps were run on this machine with a copy of the repository and made-up 600-round files. The full mode refused to start without START, from another branch, and a second time. One made-up run was altered at round 100, and the analysis reported round 100. The workflow has not been run on GitHub.
+
+**Software tests**: 49 in total, 49 passed. 8 of them are new.
+
+**Errors**: none.

@@ -1,0 +1,44 @@
+# Keeps the full files of the 210 new runs for good, because GitHub deletes the originals after 90 days. It trains nothing.
+# It starts when the branch keep/new-runs is pushed, checks every file against RUNLOG.md, then puts them all in the Release new-runs.
+# It can't replace a Release: if new-runs already exists, it stops. The Release v6-runs is never touched.
+name: Save new run files
+on:
+  push:
+    branches: ['keep/new-runs']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.24.0
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 52760294797
+          github-token: ${{ github.token }}
+          path: new-runs
+      - name: Check every file against RUNLOG.md, then save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin results/new-runs
+          git show FETCH_HEAD:RUNLOG.md > "$RUNNER_TEMP/runlog.md"
+          node -e '
+            const fs = require("fs"), crypto = require("crypto"), N = require("./new-runs.js"), text = fs.readFileSync(process.argv[1], "utf8"), log = text.slice(text.indexOf("The new runs in PROTOCOL.md")).split("\n"); let good = 0;
+            const found = N.files("new-runs"); if (found.length !== 210) throw new Error("Expected 210 runs, found " + found.length);
+            for (const r of N.list("full")) {
+              const { ms, ...rest } = JSON.parse(fs.readFileSync(`new-runs/${r.name}/run.json`, "utf8")), state = N.look(found, r);
+              const f = crypto.createHash("sha256").update(JSON.stringify(rest)).digest("hex").slice(0, 16);
+              const ok = log.some(l => l.startsWith(`| ${r.group} | ${r.shown} | ${r.limit} | ${r.ban ? "yes" : "no"} | finished | 300 of 300 |`) && l.includes(`| ${f} |`)) && state.status === "finished" && !state.extraMissing && state.r.fingerprint === f;
+              if (ok) good++; else console.log("Does not match: " + r.name);
+            }
+            console.log(`${good} of 210 runs match their fingerprint in RUNLOG.md and have a complete extra file`); if (good !== 210) process.exit(1);' "$RUNNER_TEMP/runlog.md"
+          zip -q -r new-runs.zip new-runs
+          sha256sum new-runs.zip
+          gh release create new-runs new-runs.zip --latest=false --target a1bdd2b9491a111d9f609789d139f2b351c36432 --title "Full files of the 210 new runs (rules version 6)" \
+            --notes "The complete result file, extra file and record of each of the 210 new runs in PROTOCOL.md, made by commit a1bdd2b. Every fingerprint was checked against RUNLOG.md before saving."

@@ -989,3 +989,29 @@ None.
 **Problems**
 
 None.
+
+## 2027-01-01 11:16 (Singapore): Results of the longer runs
+
+**Commits**: `d784020` (brings in `results-600/` and its entry above, unchanged), `ecd6650` (the workflow that saves the files), then the one with this entry. Branch `claude/longer-runs-results`, made from `main` at `72262b4`.
+
+**What changed**
+- New: `RESULTS-600.md`, `results-600/analysis.md`, `checks/longer-runs-check.js` and its output, `.github/workflows/save-longer-runs.yml`. New section in `AI_USE.md`.
+- New Release `longer-runs`, with the full files of the 60 runs. Made by GitHub Actions run 53079668454, started from the branch `keep/longer-runs`. SHA-256 of the zip: `c53c5b390dfadb10dd6f8f368ba5c12c1d3d5399d6e02d95f8192ea32f11e904`.
+- Not changed: the Releases `v6-runs` and `new-runs`, and every results branch.
+
+**Settings**: groups F (limit 0, penalty) and G (no limit, penalty), 600 rounds. **Seeds**: 11 to 40 (really 1,100,000 to 4,000,000 in steps of 100,000).
+
+**Runs**: none. No training was started.
+
+**Results**
+- Before saving: 60 of 60 runs match their fingerprint in the entry above, repeat the old run up to round 300 and have a complete extra file.
+- `analyse-600.js` against the Release `new-runs`: change in the gap -0.86 (-3.77 to 2.05), gap at rounds 580 to 600 7.57 (5.70 to 9.44). Both are the same as in the separate check.
+- Prediction 1: right on the average, not clear. Prediction 2: wrong on the average, not clear. 6-point rule: not clear.
+- Hiding minus chance at rounds 580 to 600: F -12.0 (-13.3 to -10.6), G -19.5 (-20.8 to -18.2).
+- Exploratory: correlation between a seed's gap at rounds 280 to 300 and at rounds 580 to 600, -0.14 (-0.47 to 0.23). Fixed attackers' stars over rounds 300 to 600: F 0.41, G 0.26.
+- The mirror test gave 0 warnings in 1,500 checks.
+- The main exploratory numbers were worked out a second time with separate code, and agreed.
+
+**Software tests**: 49 in total, 49 passed.
+
+**Errors**: none.

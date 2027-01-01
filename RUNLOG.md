@@ -916,3 +916,102 @@ None.
 **Software tests**: 49 in total, 49 passed. 8 of them are new.
 
 **Errors**: none.
+
+## 2027-01-01 06:58 (Singapore): The longer runs in PROTOCOL-600.md
+
+**Commit**: `72262b4`. **GitHub Actions run**: https://github.com/JeremiahYao/AI-research/actions/runs/52978168137, attempt 1.
+
+**Runs**: 60 planned, 60 finished, 0 missing or failed. The first 300 rounds are the same as before in 60 of 60. The results are in `results-600/results.csv`. The real seeds are 100,000 times the numbers shown.
+
+| Group | Seed | People limit | Penalty | Status | Rounds | First 300 same | Started (Singapore) | Minutes | Cores | Node | Fingerprint | Error |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F | 11 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 185 | 4 | v22.24.0 | 04eff2e84f1c90c5 |  |
+| G | 11 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 121 | 4 | v22.24.0 | fdd3902b3645cf94 |  |
+| F | 12 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 150.9 | 4 | v22.24.0 | 06873f09075ce974 |  |
+| G | 12 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 192.6 | 4 | v22.24.0 | 17699b529f066f0b |  |
+| F | 13 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 132.9 | 4 | v22.24.0 | 0b49ba5f6fc8cacc |  |
+| G | 13 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 89.6 | 4 | v22.24.0 | dfd79544b1cc1e9c |  |
+| F | 14 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 93.9 | 4 | v22.24.0 | 4faf153a2900c4c9 |  |
+| G | 14 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 138.4 | 4 | v22.24.0 | 24be8b54f45bff84 |  |
+| F | 15 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 149.5 | 4 | v22.24.0 | e0b4fb6850ec8362 |  |
+| G | 15 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 141.7 | 4 | v22.24.0 | 0f07da70582b791c |  |
+| F | 16 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 132.5 | 4 | v22.24.0 | 6891243f859572ec |  |
+| G | 16 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 121.8 | 4 | v22.24.0 | a9870d9c00f2e24a |  |
+| F | 17 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 146.4 | 4 | v22.24.0 | 79611081a313bfcc |  |
+| G | 17 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 121.9 | 4 | v22.24.0 | 913a2ee27f92a0aa |  |
+| F | 18 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 183.8 | 4 | v22.24.0 | cc671131fdd2ea88 |  |
+| G | 18 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 147.5 | 4 | v22.24.0 | 0afa957cda5464d7 |  |
+| F | 19 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 90.4 | 4 | v22.24.0 | 724fa37929ee8ae1 |  |
+| G | 19 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 189.1 | 4 | v22.24.0 | a1ff0ddc7b1c9b8d |  |
+| F | 20 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 89.4 | 4 | v22.24.0 | c326bc13dfeccd92 |  |
+| G | 20 | none | yes | finished | 600 of 600 | yes | 2026-12-31 22:04 | 173.3 | 4 | v22.24.0 | 4d5ecf71fc868f36 |  |
+| F | 21 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 23:33 | 94.9 | 4 | v22.24.0 | 0109f7d94a209d41 |  |
+| G | 21 | none | yes | finished | 600 of 600 | yes | 2026-12-31 23:33 | 104.7 | 4 | v22.24.0 | 84917328f8747414 |  |
+| F | 22 | 0 | yes | finished | 600 of 600 | yes | 2026-12-31 23:34 | 178.4 | 4 | v22.24.0 | c197b5c728e09252 |  |
+| G | 22 | none | yes | finished | 600 of 600 | yes | 2026-12-31 23:38 | 183.2 | 4 | v22.24.0 | a9f1d4133e4d46f5 |  |
+| F | 23 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 00:05 | 140.9 | 4 | v22.24.0 | ed64cdab9762960d |  |
+| G | 23 | none | yes | finished | 600 of 600 | yes | 2027-01-01 00:06 | 132 | 4 | v22.24.0 | 10d04e8de3106625 |  |
+| F | 24 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 00:06 | 137.7 | 4 | v22.24.0 | ffdabc2237a7f978 |  |
+| G | 24 | none | yes | finished | 600 of 600 | yes | 2027-01-01 00:16 | 193.4 | 4 | v22.24.0 | 99bb6d04b962d321 |  |
+| F | 25 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 00:17 | 139.7 | 4 | v22.24.0 | bd3ee9b2ad453681 |  |
+| G | 25 | none | yes | finished | 600 of 600 | yes | 2027-01-01 00:22 | 183.3 | 4 | v22.24.0 | ed1b032ef6bd9588 |  |
+| F | 26 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 00:26 | 156.3 | 4 | v22.24.0 | c47ac4ab6e94094b |  |
+| G | 26 | none | yes | finished | 600 of 600 | yes | 2027-01-01 00:30 | 172.3 | 4 | v22.24.0 | 71e128f4177bb2cc |  |
+| F | 27 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 00:31 | 134.5 | 4 | v22.24.0 | e5ef01d40d0cccc3 |  |
+| G | 27 | none | yes | finished | 600 of 600 | yes | 2027-01-01 00:33 | 104.8 | 4 | v22.24.0 | 37d354a003eee1e2 |  |
+| F | 28 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 00:35 | 136.8 | 4 | v22.24.0 | ab21b8d6aa438e70 |  |
+| G | 28 | none | yes | finished | 600 of 600 | yes | 2027-01-01 00:57 | 147.4 | 4 | v22.24.0 | a2653634a35a0487 |  |
+| F | 29 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 01:08 | 182.8 | 4 | v22.24.0 | 81c07be27d426800 |  |
+| G | 29 | none | yes | finished | 600 of 600 | yes | 2027-01-01 01:08 | 183.4 | 4 | v22.24.0 | ea9aa1b7d261be45 |  |
+| F | 30 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 01:09 | 152.1 | 4 | v22.24.0 | 31944e418a160130 |  |
+| G | 30 | none | yes | finished | 600 of 600 | yes | 2027-01-01 01:13 | 194.7 | 4 | v22.24.0 | 2dda28a593b44e9b |  |
+| F | 31 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 01:17 | 134.3 | 4 | v22.24.0 | ffc145406b9979fd |  |
+| G | 31 | none | yes | finished | 600 of 600 | yes | 2027-01-01 01:18 | 150.2 | 4 | v22.24.0 | 22b00fd69f8933b5 |  |
+| F | 32 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 02:18 | 196.1 | 4 | v22.24.0 | 0c46826023b03365 |  |
+| G | 32 | none | yes | finished | 600 of 600 | yes | 2027-01-01 02:18 | 186.6 | 4 | v22.24.0 | 8728b5ac644cda20 |  |
+| F | 33 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 02:24 | 149.4 | 4 | v22.24.0 | 98fc6a2f0c0a6328 |  |
+| G | 33 | none | yes | finished | 600 of 600 | yes | 2027-01-01 02:26 | 148.7 | 4 | v22.24.0 | 14f968bf84e67b48 |  |
+| F | 34 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 02:33 | 145 | 4 | v22.24.0 | 8736030290129b75 |  |
+| G | 34 | none | yes | finished | 600 of 600 | yes | 2027-01-01 02:37 | 148.6 | 4 | v22.24.0 | 0986ff7d365c1d6f |  |
+| F | 35 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 02:41 | 98.1 | 4 | v22.24.0 | c446624d93a9f35c |  |
+| G | 35 | none | yes | finished | 600 of 600 | yes | 2027-01-01 02:46 | 197 | 4 | v22.24.0 | 5d14fd146015943c |  |
+| F | 36 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 02:52 | 103.8 | 4 | v22.24.0 | 966c80c08bcdd426 |  |
+| G | 36 | none | yes | finished | 600 of 600 | yes | 2027-01-01 03:02 | 140 | 4 | v22.24.0 | b909206246fd7f51 |  |
+| F | 37 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 03:23 | 189.8 | 4 | v22.24.0 | 888de91b106dda58 |  |
+| G | 37 | none | yes | finished | 600 of 600 | yes | 2027-01-01 03:25 | 207.5 | 4 | v22.24.0 | 65a12c9d5dd33576 |  |
+| F | 38 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 03:26 | 181.1 | 4 | v22.24.0 | bfe8c0371fd70363 |  |
+| G | 38 | none | yes | finished | 600 of 600 | yes | 2027-01-01 03:30 | 101.7 | 4 | v22.24.0 | 8d586eca12126f3f |  |
+| F | 39 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 03:31 | 142.2 | 4 | v22.24.0 | 16463a35f7818b0c |  |
+| G | 39 | none | yes | finished | 600 of 600 | yes | 2027-01-01 03:41 | 105.2 | 4 | v22.24.0 | 710b80ea6d657962 |  |
+| F | 40 | 0 | yes | finished | 600 of 600 | yes | 2027-01-01 03:49 | 188.9 | 4 | v22.24.0 | 531814b31b25901a |  |
+| G | 40 | none | yes | finished | 600 of 600 | yes | 2027-01-01 04:11 | 147.3 | 4 | v22.24.0 | 987a2120f567c9d6 |  |
+
+**Problems**
+
+None.
+
+## 2027-01-01 11:16 (Singapore): Results of the longer runs
+
+**Commits**: `d784020` (brings in `results-600/` and its entry above, unchanged), `ecd6650` (the workflow that saves the files), then the one with this entry. Branch `claude/longer-runs-results`, made from `main` at `72262b4`.
+
+**What changed**
+- New: `RESULTS-600.md`, `results-600/analysis.md`, `checks/longer-runs-check.js` and its output, `.github/workflows/save-longer-runs.yml`. New section in `AI_USE.md`.
+- New Release `longer-runs`, with the full files of the 60 runs. Made by GitHub Actions run 53079668454, started from the branch `keep/longer-runs`. SHA-256 of the zip: `c53c5b390dfadb10dd6f8f368ba5c12c1d3d5399d6e02d95f8192ea32f11e904`.
+- Not changed: the Releases `v6-runs` and `new-runs`, and every results branch.
+
+**Settings**: groups F (limit 0, penalty) and G (no limit, penalty), 600 rounds. **Seeds**: 11 to 40 (really 1,100,000 to 4,000,000 in steps of 100,000).
+
+**Runs**: none. No training was started.
+
+**Results**
+- Before saving: 60 of 60 runs match their fingerprint in the entry above, repeat the old run up to round 300 and have a complete extra file.
+- `analyse-600.js` against the Release `new-runs`: change in the gap -0.86 (-3.77 to 2.05), gap at rounds 580 to 600 7.57 (5.70 to 9.44). Both are the same as in the separate check.
+- Prediction 1: right on the average, not clear. Prediction 2: wrong on the average, not clear. 6-point rule: not clear.
+- Hiding minus chance at rounds 580 to 600: F -12.0 (-13.3 to -10.6), G -19.5 (-20.8 to -18.2).
+- Exploratory: correlation between a seed's gap at rounds 280 to 300 and at rounds 580 to 600, -0.14 (-0.47 to 0.23). Fixed attackers' stars over rounds 300 to 600: F 0.41, G 0.26.
+- The mirror test gave 0 warnings in 1,500 checks.
+- The main exploratory numbers were worked out a second time with separate code, and agreed.
+
+**Software tests**: 49 in total, 49 passed.
+
+**Errors**: none.

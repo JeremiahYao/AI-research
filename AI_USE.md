@@ -276,3 +276,24 @@ This file was deleted from `main` on 26 December 2026 and restored on 27 Decembe
 - When the 95% interval makes prediction 2 "clearly right" or "clearly wrong". It is the same kind of rule as for the other predictions.
 - To compare the first 300 rounds in two ways: a fingerprint of the full state after round 300, and every exam, match and saved base.
 - To report rounds 430 to 450 as extra.
+
+## Week 2: results of the longer runs
+
+**Claude did in a separate chat**
+- Checked the results of the 60 runs, and found the exploratory points: how the gap moves, whether a seed's gap at round 300 predicts its gap at round 600, F seed 31, G seed 39, and the stars that fixed attackers win.
+
+**The student decided**
+- To have these points checked at every exam from round 300 to 600, in a section marked exploratory, with every seed kept in the main result.
+- What `RESULTS-600.md` must say and must not say: the protocol's verdicts come first, F and G were both below chance on average, and it doesn't say that the shrinking stopped or that the rule no longer matters.
+
+**Claude wrote**
+- `RESULTS-600.md`, `checks/longer-runs-check.js` and its output, and `.github/workflows/save-longer-runs.yml`.
+- `results-600/analysis.md` is the output of `analyse-600.js`, saved unchanged. It matches the numbers from the separate chat.
+
+**Claude found here, while checking those points**
+- That most of the harm in G seed 39 at the end came from five matches on map 3.
+- That leaving out seed 22 or 38 would change the 6-point verdict.
+
+**Claude decided, for the student to confirm**
+- To show what happens when any one seed is left out. This is only a check, and the main result keeps all 30.
+- How to measure the exploratory points: straight lines, correlations, and averages over 5 exams as well as single exams.

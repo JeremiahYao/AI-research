@@ -1,0 +1,44 @@
+# Keeps the full files of the 60 longer runs for good, because GitHub deletes the originals after 90 days. It trains nothing.
+# It starts when the branch keep/longer-runs is pushed, checks every file against RUNLOG.md, then puts them all in the Release longer-runs.
+# It can't replace a Release: if longer-runs already exists, it stops. The Releases v6-runs and new-runs are never touched.
+name: Save longer run files
+on:
+  push:
+    branches: ['keep/longer-runs']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.24.0
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: 52978168137
+          github-token: ${{ github.token }}
+          path: longer-runs
+      - name: Check every file against RUNLOG.md, then save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin results/longer-runs
+          git show FETCH_HEAD:RUNLOG.md > "$RUNNER_TEMP/runlog.md"
+          node -e '
+            const fs = require("fs"), crypto = require("crypto"), N = require("./new-runs.js"), L = require("./longer-runs.js"), prints = L.oldPrints("."), text = fs.readFileSync(process.argv[1], "utf8"), log = text.slice(text.indexOf("The longer runs in PROTOCOL-600.md")).split("\n"); let good = 0;
+            const found = N.files("longer-runs"); if (found.length !== 60) throw new Error("Expected 60 runs, found " + found.length);
+            for (const r of L.list("full")) {
+              const { ms, ...rest } = JSON.parse(fs.readFileSync(`longer-runs/${r.name}/run.json`, "utf8")), state = L.look(found, r, prints);
+              const f = crypto.createHash("sha256").update(JSON.stringify(rest)).digest("hex").slice(0, 16);
+              const ok = log.some(l => l.startsWith(`| ${r.group} | ${r.shown} | ${r.limit} | ${r.ban ? "yes" : "no"} | finished | 600 of 600 | yes |`) && l.includes(`| ${f} |`)) && state.status === "finished" && !state.extraMissing && state.r.fingerprint === f && state.same === "yes";
+              if (ok) good++; else console.log("Does not match: " + r.name);
+            }
+            console.log(`${good} of 60 runs match their fingerprint in RUNLOG.md, repeat the old run up to round 300 and have a complete extra file`); if (good !== 60) process.exit(1);' "$RUNNER_TEMP/runlog.md"
+          zip -q -r longer-runs.zip longer-runs
+          sha256sum longer-runs.zip
+          gh release create longer-runs longer-runs.zip --latest=false --target 72262b49c285b840435427ca50181d2d3f3f5f9c --title "Full files of the 60 longer runs (rules version 6)" \
+            --notes "The complete result file, extra file and record of each of the 60 longer runs in PROTOCOL-600.md, made by commit 72262b4. Every fingerprint was checked against RUNLOG.md before saving."
